@@ -1,0 +1,17 @@
+{
+  "schema_version": "14B.work-plan.1",
+  "campaign_id": "parity-campaign",
+  "epoch_id": "epoch-0",
+  "experiment_id": "parity-experiment",
+  "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "execution_profile_hash": "sha256:eac8e50757d3c7caf44b8c855518e841cdf6d1accd3f9ca0d6eb1c0942454454",
+  "distinguished_bits": 3,
+  "batch_size": 16,
+  "desired_workers": 2,
+  "task_allocation": 2,
+  "restart_limit": 3,
+  "logical_partitions": 2,
+  "maximum_concurrent_workers": 2,
+  "maximum_total_starts": 3,
+  "deadline_unix_seconds": 2000
+}

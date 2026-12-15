@@ -1,0 +1,242 @@
+{
+  "accepted_seed": 29,
+  "baselines": {
+    "replication": {
+      "cheap_rule": {
+        "calibration_error": 0.34193396603222936,
+        "mae": 0.34193396603222936,
+        "mean_regret": 0.15164363384246826,
+        "mean_uplift_over_random": -0.09598183631896973,
+        "median_regret": 0.15164363384246826,
+        "pair_accuracy": 0.16666666666666666,
+        "pearson": -0.9395620051275505,
+        "rmse": 0.3626346922627336,
+        "rows": 4,
+        "spearman": -0.7999999999999999,
+        "top_k_recovery": 0.0
+      },
+      "linear_ridge": {
+        "calibration_error": 0.09405766688229814,
+        "mae": 0.09405766688229814,
+        "mean_regret": 0.15164363384246826,
+        "mean_uplift_over_random": -0.09598183631896973,
+        "median_regret": 0.15164363384246826,
+        "pair_accuracy": 0.5,
+        "pearson": -0.44550742593427306,
+        "rmse": 0.10222852521324279,
+        "rows": 4,
+        "spearman": -0.19999999999999998,
+        "top_k_recovery": 0.0
+      },
+      "mean": {
+        "calibration_error": 0.049249932169914246,
+        "mae": 0.049249932169914246,
+        "mean_regret": 0.028334438800811768,
+        "mean_uplift_over_random": 0.027327358722686768,
+        "median_regret": 0.028334438800811768,
+        "pair_accuracy": 0.0,
+        "pearson": null,
+        "rmse": 0.05755802178828686,
+        "rows": 4,
+        "spearman": null,
+        "top_k_recovery": 0.0
+      },
+      "random": {
+        "calibration_error": 0.45247603493455935,
+        "mae": 0.45247603493455935,
+        "mean_regret": 0.0,
+        "mean_uplift_over_random": 0.055661797523498535,
+        "median_regret": 0.0,
+        "pair_accuracy": 0.8333333333333334,
+        "pearson": 0.6842887997122101,
+        "rmse": 0.4906211759666564,
+        "rows": 4,
+        "spearman": 0.7999999999999999,
+        "top_k_recovery": 1.0
+      },
+      "random_forest": {
+        "calibration_error": 0.12608759096682262,
+        "mae": 0.12608759096682262,
+        "mean_regret": 0.15164363384246826,
+        "mean_uplift_over_random": -0.09598183631896973,
+        "median_regret": 0.15164363384246826,
+        "pair_accuracy": 0.3333333333333333,
+        "pearson": -0.5344638823408805,
+        "rmse": 0.14073886353926726,
+        "rows": 4,
+        "spearman": -0.39999999999999997,
+        "top_k_recovery": 0.0
+      }
+    },
+    "validation": {
+      "cheap_rule": {
+        "calibration_error": 0.3509645076119341,
+        "mae": 0.3509645076119341,
+        "mean_regret": 0.012072443962097168,
+        "mean_uplift_over_random": 0.03676867485046387,
+        "median_regret": 0.012072443962097168,
+        "pair_accuracy": 0.8333333333333334,
+        "pearson": 0.7958787640183429,
+        "rmse": 0.35238940528324697,
+        "rows": 4,
+        "spearman": 0.7999999999999999,
+        "top_k_recovery": 0.0
+      },
+      "linear_ridge": {
+        "calibration_error": 0.06790657681926471,
+        "mae": 0.06790657681926471,
+        "mean_regret": 0.11677628755569458,
+        "mean_uplift_over_random": -0.06793516874313354,
+        "median_regret": 0.11677628755569458,
+        "pair_accuracy": 0.0,
+        "pearson": -0.9901613461464585,
+        "rmse": 0.09229607546152488,
+        "rows": 4,
+        "spearman": -1.0,
+        "top_k_recovery": 0.0
+      },
+      "mean": {
+        "calibration_error": 0.04280492663383484,
+        "mae": 0.04280492663383484,
+        "mean_regret": 0.012072443962097168,
+        "mean_uplift_over_random": 0.03676867485046387,
+        "median_regret": 0.012072443962097168,
+        "pair_accuracy": 0.0,
+        "pearson": null,
+        "rmse": 0.04964315512277187,
+        "rows": 4,
+        "spearman": null,
+        "top_k_recovery": 0.0
+      },
+      "random": {
+        "calibration_error": 0.43268954294446993,
+        "mae": 0.43268954294446993,
+        "mean_regret": 0.11677628755569458,
+        "mean_uplift_over_random": -0.06793516874313354,
+        "median_regret": 0.11677628755569458,
+        "pair_accuracy": 0.0,
+        "pearson": -0.9790858106893632,
+        "rmse": 0.510051961384928,
+        "rows": 4,
+        "spearman": -1.0,
+        "top_k_recovery": 0.0
+      },
+      "random_forest": {
+        "calibration_error": 0.07847816913646438,
+        "mae": 0.07847816913646438,
+        "mean_regret": 0.06651586294174194,
+        "mean_uplift_over_random": -0.017674744129180908,
+        "median_regret": 0.06651586294174194,
+        "pair_accuracy": 0.16666666666666666,
+        "pearson": -0.8929718427875141,
+        "rmse": 0.10411842584294793,
+        "rows": 4,
+        "spearman": -0.7999999999999999,
+        "top_k_recovery": 0.0
+      }
+    }
+  },
+  "multi_seed_validation_spearman": {
+    "17:29": -0.7999999999999999,
+    "17:43": -0.7999999999999999,
+    "29:43": 0.6000000000000001
+  },
+  "onnx_maximum_absolute_error": 1.4901161193847656e-08,
+  "replication_was_untouched_until_selection": true,
+  "schema_version": "1.0.0",
+  "seed_results": {
+    "17": {
+      "checkpoint_sha256": "sha256:50076906b57360621db534eb6d59fe0cc75b24a42e5d5858dabf4ea93141a599",
+      "epochs": 2,
+      "replication": {
+        "calibration_error": 0.7546860724687576,
+        "mae": 0.7546860575675964,
+        "mean_regret": 0.028334438800811768,
+        "mean_uplift_over_random": 0.027327358722686768,
+        "median_regret": 0.028334438800811768,
+        "pair_accuracy": 0.5,
+        "pearson": -0.45030370354652405,
+        "rmse": 0.7580687999725342,
+        "rows": 4,
+        "spearman": 0.0,
+        "top_k_recovery": 0.0
+      },
+      "validation": {
+        "calibration_error": 0.7964365035295486,
+        "mae": 0.7964365482330322,
+        "mean_regret": 0.06651586294174194,
+        "mean_uplift_over_random": -0.017674744129180908,
+        "median_regret": 0.06651586294174194,
+        "pair_accuracy": 0.3333333333333333,
+        "pearson": -0.7996252775192261,
+        "rmse": 0.7980442643165588,
+        "rows": 4,
+        "spearman": -0.6000000000000001,
+        "top_k_recovery": 0.0
+      }
+    },
+    "29": {
+      "checkpoint_sha256": "sha256:19b04bcd5a9f0caad81357194fb51089a67b36576f8cde35b74c6ae5f0d6734b",
+      "epochs": 2,
+      "replication": {
+        "calibration_error": 0.5982080101966858,
+        "mae": 0.5982080698013306,
+        "mean_regret": 0.15164363384246826,
+        "mean_uplift_over_random": -0.09598183631896973,
+        "median_regret": 0.15164363384246826,
+        "pair_accuracy": 0.16666666666666666,
+        "pearson": -0.9385137557983398,
+        "rmse": 0.601224958896637,
+        "rows": 4,
+        "spearman": -0.7999999999999999,
+        "top_k_recovery": 0.0
+      },
+      "validation": {
+        "calibration_error": 0.5095954984426498,
+        "mae": 0.509595513343811,
+        "mean_regret": 0.0,
+        "mean_uplift_over_random": 0.048841118812561035,
+        "median_regret": 0.0,
+        "pair_accuracy": 0.8333333333333334,
+        "pearson": 0.8729608058929443,
+        "rmse": 0.5112509727478027,
+        "rows": 4,
+        "spearman": 0.7999999999999999,
+        "top_k_recovery": 1.0
+      }
+    },
+    "43": {
+      "checkpoint_sha256": "sha256:26405f0613aacacce95f4414761bf386db92b6fb86339c6776228e0ad862ab17",
+      "epochs": 2,
+      "replication": {
+        "calibration_error": 0.8125494867563248,
+        "mae": 0.8125494718551636,
+        "mean_regret": 0.04266917705535889,
+        "mean_uplift_over_random": 0.012992620468139648,
+        "median_regret": 0.04266917705535889,
+        "pair_accuracy": 0.6666666666666666,
+        "pearson": 0.844159722328186,
+        "rmse": 0.8141493797302246,
+        "rows": 4,
+        "spearman": 0.39999999999999997,
+        "top_k_recovery": 0.0
+      },
+      "validation": {
+        "calibration_error": 0.7782694846391678,
+        "mae": 0.7782694101333618,
+        "mean_regret": 0.012072443962097168,
+        "mean_uplift_over_random": 0.03676867485046387,
+        "median_regret": 0.012072443962097168,
+        "pair_accuracy": 0.8333333333333334,
+        "pearson": 0.8826995491981506,
+        "rmse": 0.7789782285690308,
+        "rows": 4,
+        "spearman": 0.7999999999999999,
+        "top_k_recovery": 0.0
+      }
+    }
+  },
+  "selection_rule": "validation regret, then Spearman, then RMSE",
+  "trainer_version": "step08.1"
+}
+

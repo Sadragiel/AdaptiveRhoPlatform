@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "adaptiverho.domain": {
+        "type": "Project"
+      },
+      "adaptiverho.fieldarithmetic": {
+        "type": "Project"
+      }
+    }
+  }
+}

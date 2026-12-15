@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Opt-in multi-epoch work plan; format bounds are NOT launch authority",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "campaign_id", "epoch_id", "experiment_id", "configuration_hash", "execution_profile_hash", "distinguished_bits", "batch_size", "desired_workers", "task_allocation", "restart_limit", "logical_partitions", "maximum_concurrent_workers", "maximum_total_starts", "deadline_unix_seconds"],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?![\\s\\S])"},
+    "hash": {"type": "string", "minLength": 71, "maxLength": 71, "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])"}
+  },
+  "properties": {
+    "schema_version": {"const": "14B.work-plan.2"},
+    "campaign_id": {"$ref": "#/$defs/id"},
+    "epoch_id": {"$ref": "#/$defs/id"},
+    "experiment_id": {"$ref": "#/$defs/id"},
+    "configuration_hash": {"$ref": "#/$defs/hash"},
+    "execution_profile_hash": {"$ref": "#/$defs/hash"},
+    "distinguished_bits": {"type": "integer", "minimum": 1, "maximum": 30},
+    "batch_size": {"type": "integer", "minimum": 1, "maximum": 1024},
+    "desired_workers": {"type": "integer", "minimum": 1, "maximum": 2},
+    "task_allocation": {"type": "integer", "minimum": 1, "maximum": 8},
+    "restart_limit": {"type": "integer", "minimum": 1, "maximum": 32},
+    "logical_partitions": {"type": "integer", "minimum": 1, "maximum": 2},
+    "maximum_concurrent_workers": {"type": "integer", "minimum": 1, "maximum": 2},
+    "maximum_total_starts": {"type": "integer", "minimum": 1, "maximum": 16},
+    "deadline_unix_seconds": {"type": "integer", "minimum": 1, "maximum": 9007199254740991}
+  },
+  "allOf": [
+    {"if": {"properties": {"logical_partitions": {"const": 1}}}, "then": {"properties": {"desired_workers": {"const": 1}}}},
+    {"if": {"properties": {"maximum_concurrent_workers": {"const": 1}}}, "then": {"properties": {"desired_workers": {"const": 1}}}},
+    {"if": {"properties": {"logical_partitions": {"const": 2}}}, "then": {"properties": {"maximum_total_starts": {"minimum": 2}}}}
+  ]
+}

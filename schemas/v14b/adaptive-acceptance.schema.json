@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-acceptance.1",
+  "title": "adaptive-acceptance — shape only; trusted provenance and reducer validation required",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "campaign",
+    "token",
+    "fence",
+    "epochId",
+    "planHash",
+    "partition",
+    "logicalPartitions",
+    "experimentId",
+    "configurationHash",
+    "executionProfileHash",
+    "dispatchHash",
+    "taskId",
+    "assignmentHash",
+    "runtimeInventoryHash",
+    "input",
+    "result",
+    "finalObservationHash",
+    "validatorSourceHash",
+    "equation"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-acceptance.1"
+    },
+    "campaign": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "token": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "fence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "epochId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "planHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "partition": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "logicalPartitions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "experimentId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "configurationHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "executionProfileHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "dispatchHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^arn:aws:ecs:us-east-1:[0-9]{12}:task/adaptive-rho-dev-execution/[a-f0-9]{32}$",
+      "minLength": 99,
+      "maxLength": 99
+    },
+    "assignmentHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "runtimeInventoryHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "version",
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^adaptive/[A-Za-z0-9/._-]+$",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[^\\r\\n]+$",
+          "not": {
+            "const": "null"
+          }
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12582912
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "version",
+        "sha256",
+        "bytes"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^adaptive/[A-Za-z0-9/._-]+$",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[^\\r\\n]+$",
+          "not": {
+            "const": "null"
+          }
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "minLength": 71,
+          "maxLength": 71
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5242880
+        }
+      }
+    },
+    "finalObservationHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "validatorSourceHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "equation": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-equation.1"
+    }
+  }
+}

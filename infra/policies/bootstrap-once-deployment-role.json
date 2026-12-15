@@ -1,0 +1,70 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DeployCdkToolkitStack",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:ContinueUpdateRollback", "cloudformation:CreateChangeSet", "cloudformation:CreateStack", "cloudformation:DeleteChangeSet", "cloudformation:DescribeChangeSet", "cloudformation:DescribeStackEvents", "cloudformation:DescribeStackResources", "cloudformation:DescribeStacks", "cloudformation:ExecuteChangeSet", "cloudformation:GetTemplate", "cloudformation:GetTemplateSummary", "cloudformation:ListChangeSets", "cloudformation:ListStackResources", "cloudformation:RollbackStack", "cloudformation:UpdateStack", "cloudformation:UpdateTerminationProtection"
+      ],
+      "Resource": [
+        "arn:aws:cloudformation:us-east-1:*:stack/CDKToolkit/*",
+        "arn:aws:cloudformation:us-east-1:*:changeSet/CDKToolkit-*/*"
+      ]
+    },
+    {
+      "Sid": "ManageBootstrapRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:AttachRolePolicy", "iam:CreateRole", "iam:DeleteRole", "iam:DeleteRolePolicy", "iam:DetachRolePolicy", "iam:GetRole", "iam:GetRolePolicy", "iam:ListAttachedRolePolicies", "iam:ListRolePolicies", "iam:PassRole", "iam:PutRolePolicy", "iam:TagRole", "iam:UntagRole", "iam:UpdateAssumeRolePolicy", "iam:UpdateRole"
+      ],
+      "Resource": "arn:aws:iam::*:role/cdk-hnb659fds-*"
+    },
+    {
+      "Sid": "ReadBootstrapManagedPolicies",
+      "Effect": "Allow",
+      "Action": ["iam:GetPolicy", "iam:GetPolicyVersion", "iam:ListPolicyVersions"],
+      "Resource": [
+        "arn:aws:iam::aws:policy/ReadOnlyAccess",
+        "arn:aws:iam::*:policy/AdaptiveRhoPlatformCloudFormationExecutionDev"
+      ]
+    },
+    {
+      "Sid": "CreateDevExecutionPolicy",
+      "Effect": "Allow",
+      "Action": ["iam:CreatePolicy", "iam:CreatePolicyVersion", "iam:DeletePolicyVersion", "iam:TagPolicy"],
+      "Resource": "arn:aws:iam::*:policy/AdaptiveRhoPlatformCloudFormationExecutionDev"
+    },
+    {
+      "Sid": "ManageBootstrapBucket",
+      "Effect": "Allow",
+      "Action": [
+        "s3:CreateBucket", "s3:DeleteBucket", "s3:DeleteBucketPolicy", "s3:GetBucketLocation", "s3:GetBucketOwnershipControls", "s3:GetBucketPolicy", "s3:GetBucketPublicAccessBlock", "s3:GetBucketTagging", "s3:GetBucketVersioning", "s3:GetEncryptionConfiguration", "s3:GetLifecycleConfiguration", "s3:ListBucket", "s3:PutBucketOwnershipControls", "s3:PutBucketPolicy", "s3:PutBucketPublicAccessBlock", "s3:PutBucketTagging", "s3:PutBucketVersioning", "s3:PutEncryptionConfiguration", "s3:PutLifecycleConfiguration"
+      ],
+      "Resource": [
+        "arn:aws:s3:::cdk-hnb659fds-assets-*-us-east-1",
+        "arn:aws:s3:::cdk-hnb659fds-assets-*-us-east-1/*"
+      ]
+    },
+    {
+      "Sid": "ManageBootstrapRepository",
+      "Effect": "Allow",
+      "Action": [
+        "ecr:CreateRepository", "ecr:DeleteLifecyclePolicy", "ecr:DeleteRepository", "ecr:DeleteRepositoryPolicy", "ecr:DescribeRepositories", "ecr:GetLifecyclePolicy", "ecr:GetRepositoryPolicy", "ecr:ListTagsForResource", "ecr:PutImageScanningConfiguration", "ecr:PutImageTagMutability", "ecr:PutLifecyclePolicy", "ecr:SetRepositoryPolicy", "ecr:TagResource", "ecr:UntagResource"
+      ],
+      "Resource": "arn:aws:ecr:us-east-1:*:repository/cdk-hnb659fds-container-assets-*"
+    },
+    {
+      "Sid": "ManageBootstrapVersion",
+      "Effect": "Allow",
+      "Action": ["ssm:AddTagsToResource", "ssm:DeleteParameter", "ssm:GetParameter", "ssm:GetParameters", "ssm:ListTagsForResource", "ssm:PutParameter", "ssm:RemoveTagsFromResource"],
+      "Resource": "arn:aws:ssm:us-east-1:*:parameter/cdk-bootstrap/hnb659fds/version"
+    },
+    {
+      "Sid": "ActivateProjectCostTag",
+      "Effect": "Allow",
+      "Action": "ce:UpdateCostAllocationTagsStatus",
+      "Resource": "*"
+    }
+  ]
+}

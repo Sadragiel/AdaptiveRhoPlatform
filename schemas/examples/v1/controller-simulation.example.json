@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "simulation_id": "example",
+  "output_root": "artifacts/controller/example",
+  "initial": { "distinguished_bits": 4, "batch_size": 16, "worker_count": 4, "task_allocation": 4, "restart_limit": 4, "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "epoch_id": "epoch-0", "experiment_id": "example" },
+  "bounds": { "minimum_distinguished_bits": 2, "maximum_distinguished_bits": 30, "minimum_batch_size": 1, "maximum_batch_size": 1024, "minimum_workers": 1, "maximum_workers": 8, "minimum_task_allocation": 1, "maximum_task_allocation": 8, "minimum_restart_limit": 1, "maximum_restart_limit": 32, "minimum_samples": 3, "moving_window": 3, "hysteresis_windows": 2, "cooldown_windows": 2, "maximum_queue_utilization": 0.8, "maximum_store_latency_milliseconds": 50, "maximum_memory_megabytes": 512, "budget_stop_fraction": 0.95, "budget_scale_down_fraction": 0.8 },
+  "trace": [{ "sequence": 0, "epoch_id": "epoch-0", "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "steps": 10000, "window_seconds": 1, "distinguished_points": 625, "queue_depth": 1, "queue_capacity": 10, "store_latency_milliseconds": 5, "restarts": 0, "informative_collisions": 0, "uninformative_collisions": 0, "memory_bytes": 1048576, "failures": 0, "active_workers": 4, "missing_workers": 0, "estimated_cost_usd": 1, "budget_limit_usd": 20, "proposed_configuration_hash": null }]
+}

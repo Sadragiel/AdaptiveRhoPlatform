@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/distinguished-search-config.schema.json",
+  "title": "Parallel distinguished-point search configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "runner_version", "experiment_id", "context_path", "selected_policy_path", "expected_policy_sha256", "output_root", "worker_count", "walk_count", "distinguished_bits", "max_segment_steps", "batch_size", "queue_capacity", "lease_milliseconds", "max_lease_attempts", "durable_store"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "runner_version": { "enum": ["step10.1", "step14a.1"], "$comment": "step14a.1 uses LF-normalized UTF-8 output before hashing; step10.1 preserves historical serialization." },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "context_path": { "type": "string", "pattern": "^artifacts/" },
+    "selected_policy_path": { "type": "string", "pattern": "^artifacts/" },
+    "expected_policy_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "output_root": { "type": "string", "pattern": "^artifacts/" },
+    "worker_count": { "type": "integer", "minimum": 1 },
+    "walk_count": { "type": "integer", "minimum": 2 },
+    "distinguished_bits": { "type": "integer", "minimum": 1, "maximum": 63 },
+    "max_segment_steps": { "type": "integer", "minimum": 1 },
+    "batch_size": { "type": "integer", "minimum": 1 },
+    "queue_capacity": { "type": "integer", "minimum": 1 },
+    "lease_milliseconds": { "type": "integer", "minimum": 1 },
+    "max_lease_attempts": { "type": "integer", "minimum": 1 },
+    "durable_store": { "type": "boolean" }
+  }
+}

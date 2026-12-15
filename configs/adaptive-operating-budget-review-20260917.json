@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "14B.adaptive-operating-budget-review.1",
+  "status": "LOCAL_OPERATING_ESTIMATE_NOT_RUN_AUTHORITY",
+  "region": "us-east-1",
+  "reviewedDate": "2026-09-17",
+  "maximumCombinedMicroUsd": 1000000,
+  "parentAllocations": {
+    "overheadMicroUsd": 759000,
+    "validatorOtherMicroUsd": 719000,
+    "observerAvailableMicroUsd": 155000,
+    "remainingServicesMicroUsd": 564000,
+    "launchOtherMicroUsd": 424000
+  },
+  "parentAdditional": {"registryStrongReads": 264, "registryItemBytes": 409600, "pitrBytesMonth": 20000000},
+  "adaptive": {
+    "starts": 8, "samples": 8, "ticks": 8, "windowSeconds": 3600,
+    "initializationSeconds": 10, "controllerTimeoutSeconds": 125, "completionTimeoutSeconds": 125,
+    "reserveMicroUsd": 167000,
+    "gatewayItemAllowances": {"session": 32768, "bootstrap": 65536, "grant": 4096, "health": 1024, "sample": 4096},
+    "otherAllowances": {
+      "dynamoReadUnits": 50000, "dynamoWriteUnits": 12000,
+      "s3GetsAndHeads": 4000, "s3Puts": 100, "kmsRequests": 1000,
+      "logIngestBytes": 10000000, "logsDiagnosticMicroUsd": 1000,
+      "networkBytes": 32000000,
+      "s3BytesMonth": 20000000, "dynamoBytesMonth": 5000000, "logsBytesMonth": 10000000
+    }
+  },
+  "rates": {
+    "dynamoReadNanoUsd": 125, "dynamoWriteNanoUsd": 625,
+    "s3GetNanoUsd": 400, "s3PutNanoUsd": 5000, "kmsNanoUsd": 3000,
+    "logsIngestNanoUsdPerGB": 500000000, "networkNanoUsdPerGB": 90000000,
+    "s3StorageNanoUsdPerGBMonth": 23000000, "dynamoStorageNanoUsdPerGBMonth": 250000000,
+    "pitrNanoUsdPerGBMonth": 200000000, "logsStorageNanoUsdPerGBMonth": 30000000
+  },
+  "sources": {
+    "dynamoUnitsAndStorageAndPitr": "https://aws.amazon.com/dynamodb/pricing/",
+    "transactionItemAccounting": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html",
+    "s3Get": "https://aws.amazon.com/s3/pricing/",
+    "s3PutStorageAndLogPrices": "https://aws.amazon.com/cloudwatch/pricing/",
+    "s3StorageUsEast1": "https://aws.amazon.com/blogs/machine-learning/automated-reasoning-checks-rewriting-chatbot-reference-implementation/",
+    "kms": "https://aws.amazon.com/kms/pricing/",
+    "networkEc2EquivalentUsEast1PricingExample": "https://aws.amazon.com/cloudwatch/pricing/",
+    "networkUsEast1Explanation": "https://aws.amazon.com/blogs/networking-and-content-delivery/exploring-data-transfer-costs-for-aws-network-load-balancers/"
+  },
+  "semantics": "operational-allowances-not-invoice-ceiling",
+  "quantityLimitsEnforcedByRuntime": false,
+  "allVolumesProvenByLocalTrace": false,
+  "freshFinancialPreflightPassed": false,
+  "launchAuthorized": false
+}

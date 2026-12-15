@@ -1,0 +1,7 @@
+# Local builder pins this to one already verified image, preserving app bytes.
+ARG VERIFIED_IMAGE
+FROM ${VERIFIED_IMAGE}
+USER 0:0
+RUN chown 65532:65532 /tmp && chmod 0700 /tmp
+VOLUME ["/tmp"]
+USER 65532:65532

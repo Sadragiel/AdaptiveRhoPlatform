@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.local/schemas/v1/controller-simulation.schema.json",
+  "title": "Adaptive controller simulation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "simulation_id", "output_root", "initial", "bounds", "trace"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "simulation_id": { "type": "string", "minLength": 1 },
+    "output_root": { "type": "string", "minLength": 1 },
+    "initial": { "$ref": "#/$defs/parameters" },
+    "bounds": { "$ref": "#/$defs/bounds" },
+    "trace": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sample" } }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "parameters": {
+      "type": "object", "additionalProperties": false,
+      "required": ["distinguished_bits", "batch_size", "worker_count", "task_allocation", "restart_limit", "configuration_hash", "epoch_id", "experiment_id"],
+      "properties": {
+        "distinguished_bits": { "type": "integer", "minimum": 1, "maximum": 63 },
+        "batch_size": { "type": "integer", "minimum": 1 },
+        "worker_count": { "type": "integer", "minimum": 1 },
+        "task_allocation": { "type": "integer", "minimum": 1 },
+        "restart_limit": { "type": "integer", "minimum": 1 },
+        "configuration_hash": { "$ref": "#/$defs/hash" },
+        "epoch_id": { "type": "string", "minLength": 1 },
+        "experiment_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "bounds": {
+      "type": "object", "additionalProperties": false,
+      "required": ["minimum_distinguished_bits", "maximum_distinguished_bits", "minimum_batch_size", "maximum_batch_size", "minimum_workers", "maximum_workers", "minimum_task_allocation", "maximum_task_allocation", "minimum_restart_limit", "maximum_restart_limit", "minimum_samples", "moving_window", "hysteresis_windows", "cooldown_windows", "maximum_queue_utilization", "maximum_store_latency_milliseconds", "maximum_memory_megabytes", "budget_stop_fraction", "budget_scale_down_fraction"],
+      "properties": {
+        "minimum_distinguished_bits": { "type": "integer", "minimum": 1 }, "maximum_distinguished_bits": { "type": "integer", "minimum": 1 },
+        "minimum_batch_size": { "type": "integer", "minimum": 1 }, "maximum_batch_size": { "type": "integer", "minimum": 1 },
+        "minimum_workers": { "type": "integer", "minimum": 1 }, "maximum_workers": { "type": "integer", "minimum": 1 },
+        "minimum_task_allocation": { "type": "integer", "minimum": 1 }, "maximum_task_allocation": { "type": "integer", "minimum": 1 },
+        "minimum_restart_limit": { "type": "integer", "minimum": 1 }, "maximum_restart_limit": { "type": "integer", "minimum": 1 },
+        "minimum_samples": { "type": "integer", "minimum": 1 }, "moving_window": { "type": "integer", "minimum": 1 },
+        "hysteresis_windows": { "type": "integer", "minimum": 1 }, "cooldown_windows": { "type": "integer", "minimum": 0 },
+        "maximum_queue_utilization": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "maximum_store_latency_milliseconds": { "type": "number", "exclusiveMinimum": 0 },
+        "maximum_memory_megabytes": { "type": "number", "exclusiveMinimum": 0 },
+        "budget_stop_fraction": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "budget_scale_down_fraction": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    },
+    "sample": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sequence", "epoch_id", "configuration_hash", "steps", "window_seconds", "distinguished_points", "queue_depth", "queue_capacity", "store_latency_milliseconds", "restarts", "informative_collisions", "uninformative_collisions", "memory_bytes", "failures", "active_workers", "missing_workers", "estimated_cost_usd", "budget_limit_usd"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 0 }, "epoch_id": { "type": "string", "minLength": 1 },
+        "configuration_hash": { "$ref": "#/$defs/hash" }, "steps": { "type": "integer", "minimum": 0 },
+        "window_seconds": { "type": "number", "exclusiveMinimum": 0 }, "distinguished_points": { "type": "integer", "minimum": 0 },
+        "queue_depth": { "type": "integer", "minimum": 0 }, "queue_capacity": { "type": "integer", "minimum": 1 },
+        "store_latency_milliseconds": { "type": "number", "minimum": 0 }, "restarts": { "type": "integer", "minimum": 0 },
+        "informative_collisions": { "type": "integer", "minimum": 0 }, "uninformative_collisions": { "type": "integer", "minimum": 0 },
+        "memory_bytes": { "type": "integer", "minimum": 0 }, "failures": { "type": "integer", "minimum": 0 },
+        "active_workers": { "type": "integer", "minimum": 0 }, "missing_workers": { "type": "integer", "minimum": 0 },
+        "estimated_cost_usd": { "type": "number", "minimum": 0 }, "budget_limit_usd": { "type": "number", "exclusiveMinimum": 0 },
+        "proposed_configuration_hash": { "oneOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] }
+      }
+    }
+  }
+}

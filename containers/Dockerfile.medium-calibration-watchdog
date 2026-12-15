@@ -1,0 +1,3 @@
+ARG WATCHDOG_RUNTIME
+FROM ${WATCHDOG_RUNTIME}
+COPY --chown=65532:65532 host.cjs /app/host.cjs

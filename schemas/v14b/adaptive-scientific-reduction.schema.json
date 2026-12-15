@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-scientific-reduction.1",
+  "title": "adaptive-scientific-reduction: shape only; trusted ancestry, actual controller, equation and digest checks still required",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "campaign",
+    "campaignConfigurationHash",
+    "adaptiveCampaign",
+    "executionHash",
+    "lineageHash",
+    "modelHash",
+    "contextId",
+    "datasetSplit",
+    "policy",
+    "walkConfigurationHash",
+    "executionEnvironment",
+    "attempts",
+    "completedAttempts",
+    "failedAttempts",
+    "epochs",
+    "abortedEpochs",
+    "logicalPartitions",
+    "activeReservations",
+    "reservedMicroUsd",
+    "reservationIsBilledCost",
+    "billingUsd",
+    "billingVerified",
+    "equationVerified",
+    "discreteLog",
+    "comparativeSpeedup",
+    "metricsIndependentlyVerified"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-scientific-reduction.1"
+    },
+    "campaign": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "campaignConfigurationHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "adaptiveCampaign": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "executionHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "lineageHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "modelHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "contextId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "datasetSplit": {
+      "const": "test"
+    },
+    "policy": {
+      "enum": [
+        "random",
+        "hand_authored",
+        "neural_only",
+        "sampled_oracle",
+        "exact_oracle",
+        "multi_criteria"
+      ]
+    },
+    "walkConfigurationHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "executionEnvironment": {
+      "enum": [
+        "local-simulation",
+        "aws"
+      ]
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "completedAttempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "failedAttempts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16
+    },
+    "epochs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+    },
+    "abortedEpochs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "logicalPartitions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "activeReservations": {
+      "const": 0
+    },
+    "reservedMicroUsd": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "reservationIsBilledCost": {
+      "const": false
+    },
+    "billingUsd": {
+      "type": "null"
+    },
+    "billingVerified": {
+      "const": false
+    },
+    "equationVerified": {
+      "type": "boolean"
+    },
+    "discreteLog": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(0|[1-9][0-9]{0,3})$",
+      "maxLength": 4
+    },
+    "comparativeSpeedup": {
+      "type": "null"
+    },
+    "metricsIndependentlyVerified": {
+      "const": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "equationVerified": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "discreteLog": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "discreteLog": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

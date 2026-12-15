@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-bootstrap.1",
+  "title": "adaptive-bootstrap — not authentication by itself",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "dispatch",
+    "session",
+    "taskId",
+    "progressIntervalMilliseconds",
+    "maximumSamples"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-bootstrap.1"
+    },
+    "dispatch": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 16384
+    },
+    "session": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 262144
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 99,
+      "maxLength": 99,
+      "pattern": "^arn:aws:ecs:us-east-1:[0-9]{12}:task/adaptive-rho-dev-execution/[a-f0-9]{32}$"
+    },
+    "progressIntervalMilliseconds": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 60000
+    },
+    "maximumSamples": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 128
+    }
+  }
+}

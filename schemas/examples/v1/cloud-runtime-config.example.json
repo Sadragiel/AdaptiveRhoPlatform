@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "environment": "dev",
+  "region": "us-east-1",
+  "stack_name": "AdaptiveRhoPlatform-dev-ControlPlane",
+  "api_url": "https://example.execute-api.us-east-1.amazonaws.com",
+  "artifact_bucket": "adaptive-rho-dev-artifacts-example-us-east-1",
+  "control_table": "adaptive-rho-dev-control-metadata",
+  "distinguished_point_table": "adaptive-rho-dev-distinguished-points",
+  "workflow_arn": "arn:aws:states:us-east-1:000000000000:stateMachine:adaptive-rho-dev-experiment",
+  "smoke_workflow_arn": "arn:aws:states:us-east-1:000000000000:stateMachine:adaptive-rho-dev-control-smoke",
+  "control_client_role_arn": "arn:aws:iam::000000000000:role/adaptive-rho-dev-control-client",
+  "queues": {
+    "generation": "https://sqs.us-east-1.amazonaws.com/000000000000/adaptive-rho-dev-generation",
+    "evaluation": "https://sqs.us-east-1.amazonaws.com/000000000000/adaptive-rho-dev-evaluation",
+    "selection": "https://sqs.us-east-1.amazonaws.com/000000000000/adaptive-rho-dev-selection",
+    "execution": "https://sqs.us-east-1.amazonaws.com/000000000000/adaptive-rho-dev-execution",
+    "reduction": "https://sqs.us-east-1.amazonaws.com/000000000000/adaptive-rho-dev-reduction"
+  },
+  "task_role_arns": {
+    "generation": "arn:aws:iam::000000000000:role/adaptive-rho-dev-generation-task",
+    "evaluation": "arn:aws:iam::000000000000:role/adaptive-rho-dev-evaluation-task",
+    "selection": "arn:aws:iam::000000000000:role/adaptive-rho-dev-selection-task",
+    "execution": "arn:aws:iam::000000000000:role/adaptive-rho-dev-execution-task",
+    "reduction": "arn:aws:iam::000000000000:role/adaptive-rho-dev-reduction-task"
+  }
+}

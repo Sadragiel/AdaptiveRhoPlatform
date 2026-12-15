@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/context.schema.json",
+  "title": "Adaptive Rho experiment context",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "context_id", "curve_id", "subgroup_id", "field_bits", "experimental_regime", "root_seed", "context_seed", "split", "model_mode", "modulus", "a", "b", "full_curve_order", "subgroup_order", "cofactor", "generator", "target", "validation_scalar"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "context_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$" },
+    "curve_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$" },
+    "subgroup_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$" },
+    "field_bits": { "type": "integer", "minimum": 2 },
+    "experimental_regime": { "enum": ["correctness", "scaling", "arithmetic"] },
+    "root_seed": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+    "context_seed": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+    "split": { "enum": ["train", "validation", "test"] },
+    "model_mode": { "enum": ["weierstrass", "edwards_convertible"] },
+    "modulus": { "$ref": "#/$defs/natural" },
+    "a": { "$ref": "#/$defs/natural" },
+    "b": { "$ref": "#/$defs/natural" },
+    "full_curve_order": { "$ref": "#/$defs/natural" },
+    "subgroup_order": { "$ref": "#/$defs/natural" },
+    "cofactor": { "$ref": "#/$defs/natural" },
+    "generator": { "$ref": "#/$defs/point" },
+    "target": { "$ref": "#/$defs/point" },
+    "validation_scalar": { "$ref": "#/$defs/natural" }
+  },
+  "$defs": {
+    "natural": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y"],
+      "properties": { "x": { "$ref": "#/$defs/natural" }, "y": { "$ref": "#/$defs/natural" } }
+    }
+  }
+}

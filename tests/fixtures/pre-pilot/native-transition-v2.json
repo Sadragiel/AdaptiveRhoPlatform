@@ -1,0 +1,229 @@
+{
+  "provenance": "Independent Python affine; p433 q59 target23G start(2,1); SHA tag; negation+nonbacktracking",
+  "rows": [
+    {
+      "point": [
+        "260",
+        "32"
+      ],
+      "previous": 6
+    },
+    {
+      "point": [
+        "200",
+        "93"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "218",
+        "129"
+      ],
+      "previous": 5
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 1
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "333",
+        "203"
+      ],
+      "previous": 2
+    },
+    {
+      "point": [
+        "311",
+        "188"
+      ],
+      "previous": 2
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "experiment-001",
+  "walk_id": "walk-001",
+  "context_id": "ctx-small-001",
+  "curve_id": "curve-w17-001",
+  "subgroup_id": "subgroup-prime-001",
+  "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "fidelity": "pollard_rho",
+  "steps": 1024,
+  "group_operations": 1024,
+  "restarts": 1,
+  "informative_collisions": 1,
+  "uninformative_collisions": 0,
+  "seed": "42",
+  "solve_status": "solved",
+  "verified_discrete_log": "7",
+  "replay_signature": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "elapsed_seconds": 0.5,
+  "steps_per_second": 2048.0
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-gateway-request.1",
+  "title": "adaptive-gateway-request — not authentication by itself",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "campaign",
+        "token",
+        "dispatchHash",
+        "operation"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "14B.adaptive-gateway-request.1"
+        },
+        "campaign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 36,
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+        },
+        "dispatchHash": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71,
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "operation": {
+          "enum": [
+            "bootstrap",
+            "guard"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "campaign",
+        "token",
+        "dispatchHash",
+        "operation",
+        "canonical"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "14B.adaptive-gateway-request.1"
+        },
+        "campaign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 36,
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$"
+        },
+        "dispatchHash": {
+          "type": "string",
+          "minLength": 71,
+          "maxLength": 71,
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "operation": {
+          "const": "progress"
+        },
+        "canonical": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 8192
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "step06-production",
+  "root_seed": 2026090506,
+  "context_count": 100,
+  "minimum_field_bits": 12,
+  "maximum_field_bits": 18,
+  "context_mode": "mixed",
+  "r_values": [8, 16, 32, 64],
+  "pool_size_per_context_per_r": 64,
+  "families": ["random", "structured"],
+  "reject_inverse_pairs": true,
+  "short_cycle_bound": 0,
+  "output_root": "artifacts/generated/step06-production"
+}

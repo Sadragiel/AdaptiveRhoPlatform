@@ -1,0 +1,3 @@
+# These run grids are verified by SHA-256 over their exact bytes.
+/research/chapter4/protocol/aws-frozen-input-grid.csv -text
+/research/chapter4/protocol/aws-required-run-grid.csv -text

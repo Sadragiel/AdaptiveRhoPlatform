@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "task_class": "execution",
+  "task_token": "synthetic-example-not-an-aws-token",
+  "experiment_id": "example-execution",
+  "input": {
+    "experiment_id": "example-execution",
+    "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

@@ -1,0 +1,6 @@
+# Local qualification layer. Publication requires a separately reviewed packet.
+ARG QUALIFIED_VALIDATOR=adaptive-rho-validator:qualification-20261106221500
+FROM ${QUALIFIED_VALIDATOR}
+USER 0:0
+COPY python/adaptive_rho /app/python/adaptive_rho
+USER 65532:65532

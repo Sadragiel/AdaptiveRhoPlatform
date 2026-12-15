@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-campaign-report.1",
+  "title": "adaptive-campaign-report — shape only; trusted provenance and reducer validation required",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "campaign",
+    "sessionHash",
+    "status",
+    "logicalPartitions",
+    "attempts",
+    "epochs",
+    "reservedMicroUsd",
+    "reservationIsBilledCost",
+    "activeReservations"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-campaign-report.1"
+    },
+    "campaign": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "sessionHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "aborted"
+      ]
+    },
+    "logicalPartitions": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "attempts": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token",
+          "fence",
+          "epochId",
+          "planHash",
+          "partition",
+          "taskId",
+          "outcome",
+          "stopped",
+          "reservedMicroUsd",
+          "terminalEvidenceHash",
+          "acceptance"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "fence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16
+          },
+          "epochId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "planHash": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$",
+            "minLength": 71,
+            "maxLength": 71
+          },
+          "partition": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "taskId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "outcome": {
+            "enum": [
+              "completed",
+              "failed"
+            ]
+          },
+          "stopped": {
+            "const": true
+          },
+          "reservedMicroUsd": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "terminalEvidenceHash": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$",
+            "minLength": 71,
+            "maxLength": 71
+          },
+          "acceptance": {
+            "anyOf": [
+              {
+                "$ref": "urn:adaptive-rho:14B.adaptive-acceptance.1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "failed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "acceptance": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "acceptance": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "epochs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "epochId",
+          "completed",
+          "reason",
+          "attemptTokens"
+        ],
+        "properties": {
+          "epochId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "attemptTokens": {
+            "type": "array",
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$",
+              "minLength": 36,
+              "maxLength": 36
+            }
+          }
+        }
+      }
+    },
+    "reservedMicroUsd": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "reservationIsBilledCost": {
+      "const": false
+    },
+    "activeReservations": {
+      "const": 0
+    }
+  }
+}

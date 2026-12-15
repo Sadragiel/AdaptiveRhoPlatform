@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "runner_version": "step10.1",
+  "experiment_id": "step10-smoke",
+  "context_path": "artifacts/generated/step06-smoke/contexts/000000.json",
+  "selected_policy_path": "artifacts/selections/step09-smoke/context-000000/selected-configurations/multi_criteria.json",
+  "expected_policy_sha256": "sha256:44aef42242127af16312020f1ea5039d718c72ae7e6f25dd324f79f2d97fcf9e",
+  "output_root": "artifacts/parallel/step10-smoke",
+  "worker_count": 8,
+  "walk_count": 512,
+  "distinguished_bits": 3,
+  "max_segment_steps": 1024,
+  "batch_size": 16,
+  "queue_capacity": 8,
+  "lease_milliseconds": 2000,
+  "max_lease_attempts": 3,
+  "durable_store": false
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluator_version": "step07.1",
+  "experiment_id": "pre-pilot-calibration",
+  "root_seed": 202609180044,
+  "input_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/generation",
+  "output_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/labels",
+  "exact_max_subgroup_order": 8192,
+  "sample_counts": [
+    128,
+    512
+  ],
+  "repeats": 2,
+  "confidence_half_width": 0.1,
+  "top_k": 2,
+  "numerical_tolerance": 1e-10,
+  "tag_function": "sha256_point_mod_r",
+  "tag_mapping": "identity"
+}

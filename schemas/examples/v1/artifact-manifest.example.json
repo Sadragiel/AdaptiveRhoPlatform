@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "artifact-001",
+  "experiment_id": "experiment-001",
+  "context_id": "ctx-small-001",
+  "curve_id": "curve-w17-001",
+  "subgroup_id": "subgroup-prime-001",
+  "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "media_type": "application/json",
+  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "byte_length": 128,
+  "uri": "artifacts/experiment-001/result.json",
+  "code_revision": "6d7b466"
+}

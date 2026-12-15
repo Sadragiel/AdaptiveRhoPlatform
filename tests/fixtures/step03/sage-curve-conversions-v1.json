@@ -1,0 +1,996 @@
+{
+  "cases": [
+    {
+      "alpha": "1",
+      "edwards_a": "9",
+      "edwards_d": "14",
+      "full_order": "20",
+      "generator": {
+        "x": "10",
+        "y": "4"
+      },
+      "generator_maps": {
+        "edwards": {
+          "x": "15",
+          "y": "9"
+        },
+        "montgomery": {
+          "u": "3",
+          "v": "7"
+        }
+      },
+      "generator_order": "5",
+      "increments": [
+        {
+          "edwards": {
+            "x": "15",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "7"
+          },
+          "scalar": "1",
+          "weierstrass": {
+            "x": "10",
+            "y": "4"
+          }
+        },
+        {
+          "edwards": {
+            "x": "1",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "10"
+          },
+          "scalar": "2",
+          "weierstrass": {
+            "x": "14",
+            "y": "13"
+          }
+        },
+        {
+          "edwards": {
+            "x": "2",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "10"
+          },
+          "scalar": "4",
+          "weierstrass": {
+            "x": "10",
+            "y": "13"
+          }
+        }
+      ],
+      "modulus": "17",
+      "montgomery_a": "1",
+      "montgomery_b": "6",
+      "scalar_maps": [
+        {
+          "edwards": {
+            "x": "15",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "7"
+          },
+          "scalar": "-9"
+        },
+        {
+          "edwards": {
+            "x": "1",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "10"
+          },
+          "scalar": "-8"
+        },
+        {
+          "edwards": {
+            "x": "16",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "7"
+          },
+          "scalar": "-7"
+        },
+        {
+          "edwards": {
+            "x": "2",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "10"
+          },
+          "scalar": "-6"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "-5"
+        },
+        {
+          "edwards": {
+            "x": "15",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "7"
+          },
+          "scalar": "-4"
+        },
+        {
+          "edwards": {
+            "x": "1",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "10"
+          },
+          "scalar": "-3"
+        },
+        {
+          "edwards": {
+            "x": "16",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "7"
+          },
+          "scalar": "-2"
+        },
+        {
+          "edwards": {
+            "x": "2",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "10"
+          },
+          "scalar": "-1"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "0"
+        },
+        {
+          "edwards": {
+            "x": "15",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "7"
+          },
+          "scalar": "1"
+        },
+        {
+          "edwards": {
+            "x": "1",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "10"
+          },
+          "scalar": "2"
+        },
+        {
+          "edwards": {
+            "x": "16",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "7"
+          },
+          "scalar": "3"
+        },
+        {
+          "edwards": {
+            "x": "2",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "10"
+          },
+          "scalar": "4"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "5"
+        },
+        {
+          "edwards": {
+            "x": "15",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "7"
+          },
+          "scalar": "6"
+        },
+        {
+          "edwards": {
+            "x": "1",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "10"
+          },
+          "scalar": "7"
+        },
+        {
+          "edwards": {
+            "x": "16",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "10",
+            "v": "7"
+          },
+          "scalar": "8"
+        },
+        {
+          "edwards": {
+            "x": "2",
+            "y": "9"
+          },
+          "montgomery": {
+            "u": "3",
+            "v": "10"
+          },
+          "scalar": "9"
+        }
+      ],
+      "scale": "6",
+      "sum_maps": {
+        "edwards": {
+          "x": "2",
+          "y": "9"
+        },
+        "montgomery": {
+          "u": "3",
+          "v": "10"
+        }
+      },
+      "target": {
+        "x": "14",
+        "y": "4"
+      },
+      "target_maps": {
+        "edwards": {
+          "x": "16",
+          "y": "7"
+        },
+        "montgomery": {
+          "u": "10",
+          "v": "7"
+        }
+      },
+      "target_scalar": "3",
+      "two_torsion": {
+        "edwards": {
+          "x": "0",
+          "y": "16"
+        },
+        "montgomery": {
+          "u": "0",
+          "v": "0"
+        },
+        "weierstrass": {
+          "x": "1",
+          "y": "0"
+        }
+      },
+      "weierstrass_a": "6",
+      "weierstrass_b": "10"
+    },
+    {
+      "alpha": "1",
+      "edwards_a": "23",
+      "edwards_d": "12",
+      "full_order": "28",
+      "generator": {
+        "x": "6",
+        "y": "2"
+      },
+      "generator_maps": {
+        "edwards": {
+          "x": "17",
+          "y": "19"
+        },
+        "montgomery": {
+          "u": "15",
+          "v": "6"
+        }
+      },
+      "generator_order": "7",
+      "increments": [
+        {
+          "edwards": {
+            "x": "17",
+            "y": "19"
+          },
+          "montgomery": {
+            "u": "15",
+            "v": "6"
+          },
+          "scalar": "1",
+          "weierstrass": {
+            "x": "6",
+            "y": "2"
+          }
+        },
+        {
+          "edwards": {
+            "x": "5",
+            "y": "3"
+          },
+          "montgomery": {
+            "u": "27",
+            "v": "17"
+          },
+          "scalar": "2",
+          "weierstrass": {
+            "x": "10",
+            "y": "25"
+          }
+        },
+        {
+          "edwards": {
+            "x": "22",
+            "y": "22"
+          },
+          "montgomery": {
+            "u": "21",
+            "v": "26"
+          },
+          "scalar": "4",
+          "weierstrass": {
+            "x": "8",
+            "y": "28"
+          }
+        }
+      ],
+      "modulus": "29",
+      "montgomery_a": "9",
+      "montgomery_b": "3",
+      "scalar_maps": [
+        {
+          "edwards": {
+            "x": "24",
+            "y": "3"
+          },
+          "montgomery": {
+            "u": "27",
+            "v": "12"
+          },
+          "scalar": "-9"
+        },
+        {
+          "edwards": {
+            "x": "12",
+            "y": "19"
+          },
+          "montgomery": {
+            "u": "15",
+            "v": "23"
+          },
+          "scalar": "-8"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "-7"
+        },
+        {
+          "edwards": {
+            "x": "17",
+            "y": "19"
+          },
+          "montgomery": {
+            "u": "15",
+            "v": "6"
+          },
+          "scalar": "-6"
+        },
+        {
+          "edwards": {
+            "x": "5",
+            "y": "3"
+          },
+          "montgomery": {
+            "u": "27",
+            "v": "17"
+          },
+          "scalar": "-5"
+        },
+        {
+          "edwards": {
+            "x": "7",
+            "y": "22"
+          },
+          "montgomery": {
+            "u": "21",
+            "v": "3"
+          },
+          "scalar": "-4"
+        },
+        {
+          "edwards": {
+            "x": "22",
+            "y": "22"
+          },
+          "montgomery": {
+            "u": "21",
+            "v": "26"
+          },
+          "scalar": "-3"
+        },
+        {
+          "edwards": {
+            "x": "24",
+            "y": "3"
+          },
+          "montgomery": {
+            "u": "27",
+            "v": "12"
+          },
+          "scalar": "-2"
+        },
+        {
+          "edwards": {
+            "x": "12",
+            "y": "19"
+          },
+          "montgomery": {
+            "u": "15",
+            "v": "23"
+          },
+          "scalar": "-1"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "0"
+        },
+        {
+          "edwards": {
+            "x": "17",
+            "y": "19"
+          },
+          "montgomery": {
+            "u": "15",
+            "v": "6"
+          },
+          "scalar": "1"
+        },
+        {
+          "edwards": {
+            "x": "5",
+            "y": "3"
+          },
+          "montgomery": {
+            "u": "27",
+            "v": "17"
+          },
+          "scalar": "2"
+        },
+        {
+          "edwards": {
+            "x": "7",
+            "y": "22"
+          },
+          "montgomery": {
+            "u": "21",
+            "v": "3"
+          },
+          "scalar": "3"
+        },
+        {
+          "edwards": {
+            "x": "22",
+            "y": "22"
+          },
+          "montgomery": {
+            "u": "21",
+            "v": "26"
+          },
+          "scalar": "4"
+        },
+        {
+          "edwards": {
+            "x": "24",
+            "y": "3"
+          },
+          "montgomery": {
+            "u": "27",
+            "v": "12"
+          },
+          "scalar": "5"
+        },
+        {
+          "edwards": {
+            "x": "12",
+            "y": "19"
+          },
+          "montgomery": {
+            "u": "15",
+            "v": "23"
+          },
+          "scalar": "6"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "7"
+        },
+        {
+          "edwards": {
+            "x": "17",
+            "y": "19"
+          },
+          "montgomery": {
+            "u": "15",
+            "v": "6"
+          },
+          "scalar": "8"
+        },
+        {
+          "edwards": {
+            "x": "5",
+            "y": "3"
+          },
+          "montgomery": {
+            "u": "27",
+            "v": "17"
+          },
+          "scalar": "9"
+        }
+      ],
+      "scale": "3",
+      "sum_maps": {
+        "edwards": {
+          "x": "22",
+          "y": "22"
+        },
+        "montgomery": {
+          "u": "21",
+          "v": "26"
+        }
+      },
+      "target": {
+        "x": "8",
+        "y": "1"
+      },
+      "target_maps": {
+        "edwards": {
+          "x": "7",
+          "y": "22"
+        },
+        "montgomery": {
+          "u": "21",
+          "v": "3"
+        }
+      },
+      "target_scalar": "3",
+      "two_torsion": {
+        "edwards": {
+          "x": "0",
+          "y": "28"
+        },
+        "montgomery": {
+          "u": "0",
+          "v": "0"
+        },
+        "weierstrass": {
+          "x": "1",
+          "y": "0"
+        }
+      },
+      "weierstrass_a": "10",
+      "weierstrass_b": "18"
+    },
+    {
+      "alpha": "1",
+      "edwards_a": "9",
+      "edwards_d": "98",
+      "full_order": "84",
+      "generator": {
+        "x": "44",
+        "y": "46"
+      },
+      "generator_maps": {
+        "edwards": {
+          "x": "69",
+          "y": "36"
+        },
+        "montgomery": {
+          "u": "48",
+          "v": "49"
+        }
+      },
+      "generator_order": "7",
+      "increments": [
+        {
+          "edwards": {
+            "x": "69",
+            "y": "36"
+          },
+          "montgomery": {
+            "u": "48",
+            "v": "49"
+          },
+          "scalar": "1",
+          "weierstrass": {
+            "x": "44",
+            "y": "46"
+          }
+        },
+        {
+          "edwards": {
+            "x": "15",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "66",
+            "v": "65"
+          },
+          "scalar": "2",
+          "weierstrass": {
+            "x": "98",
+            "y": "94"
+          }
+        },
+        {
+          "edwards": {
+            "x": "60",
+            "y": "38"
+          },
+          "montgomery": {
+            "u": "59",
+            "v": "70"
+          },
+          "scalar": "4",
+          "weierstrass": {
+            "x": "77",
+            "y": "8"
+          }
+        }
+      ],
+      "modulus": "101",
+      "montgomery_a": "1",
+      "montgomery_b": "34",
+      "scalar_maps": [
+        {
+          "edwards": {
+            "x": "86",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "66",
+            "v": "36"
+          },
+          "scalar": "-9"
+        },
+        {
+          "edwards": {
+            "x": "32",
+            "y": "36"
+          },
+          "montgomery": {
+            "u": "48",
+            "v": "52"
+          },
+          "scalar": "-8"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "-7"
+        },
+        {
+          "edwards": {
+            "x": "69",
+            "y": "36"
+          },
+          "montgomery": {
+            "u": "48",
+            "v": "49"
+          },
+          "scalar": "-6"
+        },
+        {
+          "edwards": {
+            "x": "15",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "66",
+            "v": "65"
+          },
+          "scalar": "-5"
+        },
+        {
+          "edwards": {
+            "x": "41",
+            "y": "38"
+          },
+          "montgomery": {
+            "u": "59",
+            "v": "31"
+          },
+          "scalar": "-4"
+        },
+        {
+          "edwards": {
+            "x": "60",
+            "y": "38"
+          },
+          "montgomery": {
+            "u": "59",
+            "v": "70"
+          },
+          "scalar": "-3"
+        },
+        {
+          "edwards": {
+            "x": "86",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "66",
+            "v": "36"
+          },
+          "scalar": "-2"
+        },
+        {
+          "edwards": {
+            "x": "32",
+            "y": "36"
+          },
+          "montgomery": {
+            "u": "48",
+            "v": "52"
+          },
+          "scalar": "-1"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "0"
+        },
+        {
+          "edwards": {
+            "x": "69",
+            "y": "36"
+          },
+          "montgomery": {
+            "u": "48",
+            "v": "49"
+          },
+          "scalar": "1"
+        },
+        {
+          "edwards": {
+            "x": "15",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "66",
+            "v": "65"
+          },
+          "scalar": "2"
+        },
+        {
+          "edwards": {
+            "x": "41",
+            "y": "38"
+          },
+          "montgomery": {
+            "u": "59",
+            "v": "31"
+          },
+          "scalar": "3"
+        },
+        {
+          "edwards": {
+            "x": "60",
+            "y": "38"
+          },
+          "montgomery": {
+            "u": "59",
+            "v": "70"
+          },
+          "scalar": "4"
+        },
+        {
+          "edwards": {
+            "x": "86",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "66",
+            "v": "36"
+          },
+          "scalar": "5"
+        },
+        {
+          "edwards": {
+            "x": "32",
+            "y": "36"
+          },
+          "montgomery": {
+            "u": "48",
+            "v": "52"
+          },
+          "scalar": "6"
+        },
+        {
+          "edwards": {
+            "x": "0",
+            "y": "1"
+          },
+          "montgomery": null,
+          "scalar": "7"
+        },
+        {
+          "edwards": {
+            "x": "69",
+            "y": "36"
+          },
+          "montgomery": {
+            "u": "48",
+            "v": "49"
+          },
+          "scalar": "8"
+        },
+        {
+          "edwards": {
+            "x": "15",
+            "y": "7"
+          },
+          "montgomery": {
+            "u": "66",
+            "v": "65"
+          },
+          "scalar": "9"
+        }
+      ],
+      "scale": "34",
+      "sum_maps": {
+        "edwards": {
+          "x": "60",
+          "y": "38"
+        },
+        "montgomery": {
+          "u": "59",
+          "v": "70"
+        }
+      },
+      "target": {
+        "x": "77",
+        "y": "93"
+      },
+      "target_maps": {
+        "edwards": {
+          "x": "41",
+          "y": "38"
+        },
+        "montgomery": {
+          "u": "59",
+          "v": "31"
+        }
+      },
+      "target_scalar": "3",
+      "two_torsion": {
+        "edwards": {
+          "x": "0",
+          "y": "100"
+        },
+        "montgomery": {
+          "u": "0",
+          "v": "0"
+        },
+        "weierstrass": {
+          "x": "1",
+          "y": "0"
+        }
+      },
+      "weierstrass_a": "6",
+      "weierstrass_b": "94"
+    }
+  ],
+  "coverage": [
+    {
+      "direct_birational": 6,
+      "isogeny_required": 0,
+      "modulus": "5",
+      "nonsingular": 20,
+      "unsupported_for_experiment": 14
+    },
+    {
+      "direct_birational": 12,
+      "isogeny_required": 2,
+      "modulus": "7",
+      "nonsingular": 42,
+      "unsupported_for_experiment": 28
+    },
+    {
+      "direct_birational": 35,
+      "isogeny_required": 5,
+      "modulus": "11",
+      "nonsingular": 110,
+      "unsupported_for_experiment": 70
+    },
+    {
+      "direct_birational": 58,
+      "isogeny_required": 0,
+      "modulus": "13",
+      "nonsingular": 156,
+      "unsupported_for_experiment": 98
+    },
+    {
+      "direct_birational": 104,
+      "isogeny_required": 0,
+      "modulus": "17",
+      "nonsingular": 272,
+      "unsupported_for_experiment": 168
+    },
+    {
+      "direct_birational": 117,
+      "isogeny_required": 15,
+      "modulus": "19",
+      "nonsingular": 342,
+      "unsupported_for_experiment": 210
+    }
+  ],
+  "generator": "SageMath",
+  "generator_version": "10.9",
+  "schema_version": "1.0.0"
+}

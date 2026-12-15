@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "14B.adaptive-technical-envelope.2",
+  "approvedFor": "local-preparation-only",
+  "approvedDate": "2026-09-17",
+  "sourceConfigurationHash": "sha256:41aa456efee500a3a09c11461bb53bf3c47946cc1ec24bb58d367c3d203a073e",
+  "supersedesEnvelopeHash": "sha256:fd1d0e444356df0189f3ee868fe34da61d8701b354350cdd28a92b811a7502cd",
+  "science": {
+    "contextCount": 10,
+    "minimumFieldBits": 9,
+    "maximumFieldBits": 11,
+    "rValues": [8],
+    "preserveOtherSourceSettings": true
+  },
+  "adaptive": {
+    "initialWorkers": 1,
+    "maximumConcurrentWorkers": 2,
+    "maximumWorkerStarts": 6,
+    "maximumTelemetrySamplesPerWorker": 8,
+    "telemetryDecision": "User approved 8 reports for one technical test on 2026-09-17; not AWS launch authority"
+  },
+  "timing": {
+    "dispatchDeadlineSeconds": 120,
+    "stopGraceSeconds": 30,
+    "progressIntervalMilliseconds": 20000,
+    "includesContainerStartup": true,
+    "guaranteedComputeSeconds": 0
+  },
+  "upstream": {
+    "stages": ["generation", "evaluation", "training", "selection"],
+    "includedInCombinedCost": true
+  },
+  "acceptance": {
+    "kind": "short-real-workload-no-forced-scale-up",
+    "decisionDate": "2026-09-17",
+    "requiresObservedOneToTwoTransition": false,
+    "automaticControllerRemainsEnabled": true,
+    "insufficientTelemetryMustBeReported": true,
+    "syntheticTelemetryAllowedInAwsRun": false,
+    "scientificPerformanceClaimAllowed": false,
+    "userDecision": "Keep the short run without requiring an observed 1-to-2 transition; not AWS launch authority"
+  },
+  "finance": {
+    "maximumCombinedReserveMicroUsd": 1000000,
+    "requiresFreshFullCostPass": true,
+    "invoiceCeilingGuaranteed": false
+  },
+  "publicationAuthorized": false,
+  "deploymentAuthorized": false,
+  "iamChangesAuthorized": false,
+  "activationAuthorized": false,
+  "fundingAuthorized": false,
+  "launchAuthorized": false,
+  "dissertationPilotProtocol": false
+}

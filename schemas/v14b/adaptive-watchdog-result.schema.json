@@ -1,0 +1,15 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"urn:adaptive-rho:14B.adaptive-watchdog-result.1",
+ "type":"object","additionalProperties":false,
+ "required":["schemaVersion","inspected","stopRequested","reconciledUnlisted","healthyAt","sdkCalls","scopeHash"],
+ "properties":{
+  "schemaVersion":{"const":"14B.adaptive-watchdog-result.1"},
+  "inspected":{"type":"integer","minimum":0,"maximum":256},
+  "stopRequested":{"type":"array","uniqueItems":true,"maxItems":256,"items":{"type":"string","pattern":"^arn:aws:ecs:us-east-1:[0-9]{12}:task/adaptive-rho-dev-execution/[a-f0-9]{32}$","not":{"pattern":"[\\r\\n]"}}},
+  "reconciledUnlisted":{"type":"integer","minimum":0,"maximum":64},
+  "healthyAt":{"type":"integer","minimum":0,"maximum":9007199254740991},
+  "sdkCalls":{"type":"integer","minimum":1,"maximum":256},
+  "scopeHash":{"$ref":"urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"}
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "trainer_version": "step08.1",
+  "experiment_id": "step08-example",
+  "root_seed": 2026090508,
+  "candidate_root": "artifacts/generated/step06-calibration",
+  "label_root": "artifacts/labeled/step07-calibration",
+  "output_root": "artifacts/models/step08-example",
+  "hidden_size": 48,
+  "epochs": 120,
+  "patience": 24,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "ranking_weight": 0.15,
+  "ranking_temperature": 0.05,
+  "seeds": [17, 29, 43],
+  "top_k": 3,
+  "onnx_tolerance": 0.00001
+}

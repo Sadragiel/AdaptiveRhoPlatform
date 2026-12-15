@@ -1,0 +1,10 @@
+{
+  "name": "adaptive-rho-aws-cdk-tooling",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pinned AWS CDK CLI for AdaptiveRhoPlatform readiness and infrastructure work.",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "aws-cdk": "2.1139.0"
+  }
+}

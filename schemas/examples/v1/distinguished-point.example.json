@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.1.0",
+  "experiment_id": "experiment-001",
+  "walk_id": "walk-001",
+  "worker_id": "worker-001",
+  "segment_id": "segment-001",
+  "lease_attempt": 1,
+  "context_id": "ctx-small-001",
+  "curve_id": "curve-w17-001",
+  "subgroup_id": "subgroup-prime-001",
+  "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "x": "120",
+  "y": "340",
+  "alpha": "7",
+  "beta": "9",
+  "segment_start_alpha": "3",
+  "segment_start_beta": "4",
+  "segment_steps": 1024,
+  "step_count": 1024,
+  "distinguished_bits": 8,
+  "record_id": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+}

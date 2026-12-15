@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "AWSSDK.DynamoDBv2": {
+        "type": "Direct",
+        "requested": "[4.0.103.7, )",
+        "resolved": "4.0.103.7",
+        "contentHash": "0zGKYOL0OwgXkYU4fKd8T6cwd1QYYTuRDU9xNldR7v+Y9H14PMzbCae01LF29Ti0U0eQV2E1GKS77pmSChfS+Q==",
+        "dependencies": {
+          "AWSSDK.Core": "[4.0.102.4, 5.0.0)"
+        }
+      },
+      "AWSSDK.Core": {
+        "type": "Transitive",
+        "resolved": "4.0.102.4",
+        "contentHash": "cFMZnb05RV290HDdybtgR5b/ypkLekeaoHde4tiQHLmgegGLMmcEKsvThnLm1PJOeWSNFcBxzC5fomOvWiW24A=="
+      },
+      "Microsoft.ML.OnnxRuntime": {
+        "type": "Transitive",
+        "resolved": "1.29.0",
+        "contentHash": "bUO3Ryc42UVkDGByBIYU9/ogRURGHeMOEq96LMWnDBVMQGZpIahBhPRCeu+Qq6+EJh/dfxzFJBKZa0/+yMmpWQ==",
+        "dependencies": {
+          "Microsoft.ML.OnnxRuntime.Managed": "1.29.0"
+        }
+      },
+      "Microsoft.ML.OnnxRuntime.Managed": {
+        "type": "Transitive",
+        "resolved": "1.29.0",
+        "contentHash": "jLy5PtzvRQCBFOczzfRY7zpuMVUyLwjO0Jsdd8MBZdmnPIqx5vW9cYDNyCqkrYpwkof8GlqBVaEUMWrMWRtvuw==",
+        "dependencies": {
+          "System.Memory": "4.5.5",
+          "System.Numerics.Tensors": "9.0.0"
+        }
+      },
+      "System.Memory": {
+        "type": "Transitive",
+        "resolved": "4.5.5",
+        "contentHash": "XIWiDvKPXaTveaB7HVganDlOCRoj03l+jrwNvcge/t8vhGYKvqV+dMv6G4SAX2NoNmN0wZfVPTAlFwZcZvVOUw=="
+      },
+      "System.Numerics.Tensors": {
+        "type": "Transitive",
+        "resolved": "9.0.0",
+        "contentHash": "hyJB4UlpAi19Xr9AXzu2NuagKC4lPfHObNMEAA0HmqFz2rX7wKgzeYzO/jM/eBHDhnUGFFEjk5cOoJaxqg5J4A=="
+      },
+      "adaptiverho.curves": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Domain": "[1.0.0, )",
+          "AdaptiveRho.FieldArithmetic": "[1.0.0, )"
+        }
+      },
+      "adaptiverho.domain": {
+        "type": "Project"
+      },
+      "adaptiverho.experiments": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Curves": "[1.0.0, )",
+          "AdaptiveRho.Domain": "[1.0.0, )",
+          "AdaptiveRho.Neural": "[1.0.0, )",
+          "AdaptiveRho.Parallel": "[1.0.0, )",
+          "AdaptiveRho.Solvers": "[1.0.0, )",
+          "AdaptiveRho.Walks": "[1.0.0, )"
+        }
+      },
+      "adaptiverho.fieldarithmetic": {
+        "type": "Project"
+      },
+      "adaptiverho.neural": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Domain": "[1.0.0, )",
+          "Microsoft.ML.OnnxRuntime": "[1.29.0, )"
+        }
+      },
+      "adaptiverho.parallel": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Domain": "[1.0.0, )",
+          "AdaptiveRho.Solvers": "[1.0.0, )"
+        }
+      },
+      "adaptiverho.solvers": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Curves": "[1.0.0, )",
+          "AdaptiveRho.Domain": "[1.0.0, )",
+          "AdaptiveRho.Walks": "[1.0.0, )"
+        }
+      },
+      "adaptiverho.walks": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Curves": "[1.0.0, )",
+          "AdaptiveRho.Domain": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

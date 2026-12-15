@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-tick-result.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "campaign",
+    "sequence",
+    "status",
+    "beforeHash",
+    "afterHash",
+    "estimatedCostMicroUsd",
+    "costEvidenceHash",
+    "reservationIsBilledCost"
+  ],
+  "properties": {
+    "replayed": {
+      "type": "boolean",
+      "description": "Present on invocation response; absent from the immutable stored result."
+    },
+    "schemaVersion": {
+      "const": "14B.adaptive-tick-result.1"
+    },
+    "campaign": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/id"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127
+    },
+    "status": {
+      "enum": [
+        "unresolved-reservation",
+        "halted",
+        "history-limited",
+        "draining",
+        "bounded",
+        "closed-incomplete",
+        "completed",
+        "progress"
+      ]
+    },
+    "beforeHash": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+    },
+    "afterHash": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+    },
+    "estimatedCostMicroUsd": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "costEvidenceHash": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+    },
+    "reservationIsBilledCost": {
+      "const": false
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Linux x86_64 CPython3.12 additions to immutable step12 dependency base.
+# dateutil/six/scientific dependencies are inherited from the pinned base digest.
+# Install --no-deps --require-hashes; pip check verifies inherited requirements.
+awslambdaric==4.0.3 --hash=sha256:08c868a83bb58952d17131353eb2e1b43c50c94cb90f90acd9a76353265f6f48
+boto3==1.43.93 --hash=sha256:3c948fe231490d446bf90bf3322d1452632107329d3683b37d88b7399bf481a0
+botocore==1.43.93 --hash=sha256:3ca57bb5d26d88b554a74de708a5c991f45306436c91aacca931252d1d4d54ff
+jmespath==1.1.0 --hash=sha256:a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64
+s3transfer==0.19.2 --hash=sha256:d8168eccca828cbb2cd573675333f3bddd254313a9c42494b84c76b539e8ba25
+simplejson==4.1.2 --hash=sha256:a769bce267ef4091b7ef380bcad1c474f4e66bfcfecb571e996215dcdd24df70
+snapshot-restore-py==1.0.0 --hash=sha256:38f99e696793790f54658e71c68c7a8a40cea877c81232b5052383b1301aceba
+urllib3==2.7.0 --hash=sha256:9fb4c81ebbb1ce9531cce37674bbc6f1360472bc18ca9a553ede278ef7276897

@@ -1,0 +1,170 @@
+{
+  "candidate": {
+    "candidate_id": "cand-0000000078c3b00a-000009-r08-000000",
+    "candidate_seed": "4514700228714965456",
+    "configuration_hash": "sha256:944f76a8bfdf77e69d294e64cf1f84641a12fb302f49e7bea826b6fd9813397c",
+    "context_id": "ctx-0000000078c3b00a-000009",
+    "curve_id": "curve-0000000078c3b00a-000009",
+    "family": "random",
+    "r": 8,
+    "schema_version": "1.0.0",
+    "split": "test",
+    "steps": [
+      {
+        "alpha": "1",
+        "beta": "39",
+        "x": "218",
+        "y": "304"
+      },
+      {
+        "alpha": "5",
+        "beta": "27",
+        "x": "429",
+        "y": "332"
+      },
+      {
+        "alpha": "6",
+        "beta": "36",
+        "x": "19",
+        "y": "164"
+      },
+      {
+        "alpha": "19",
+        "beta": "48",
+        "x": "410",
+        "y": "19"
+      },
+      {
+        "alpha": "47",
+        "beta": "31",
+        "x": "278",
+        "y": "115"
+      },
+      {
+        "alpha": "56",
+        "beta": "14",
+        "x": "178",
+        "y": "348"
+      },
+      {
+        "alpha": "57",
+        "beta": "29",
+        "x": "263",
+        "y": "70"
+      },
+      {
+        "alpha": "57",
+        "beta": "32",
+        "x": "150",
+        "y": "217"
+      }
+    ],
+    "subgroup_id": "subgroup-0000000078c3b00a-000009",
+    "validation_status": "valid"
+  },
+  "configuration_hash": "sha256:944f76a8bfdf77e69d294e64cf1f84641a12fb302f49e7bea826b6fd9813397c",
+  "policy": "random",
+  "policy_hash": "sha256:d632876bfd207d39cf8a847b5e3cc25641698b13842eecd738996ff1c24563cb",
+  "schema_version": "1.0.0",
+  "selector_version": "step09.1",
+  "walk_configuration": {
+    "arithmetic_mode": "affine_weierstrass",
+    "candidate_id": "cand-0000000078c3b00a-000009-r08-000000",
+    "configuration_hash": "sha256:944f76a8bfdf77e69d294e64cf1f84641a12fb302f49e7bea826b6fd9813397c",
+    "context_id": "ctx-0000000078c3b00a-000009",
+    "curve_id": "curve-0000000078c3b00a-000009",
+    "feature_flags": {
+      "assert_invariant": false,
+      "negation_canonicalization": false,
+      "non_backtracking": false,
+      "reject_inverse_pairs": true,
+      "short_cycle_bound": 0
+    },
+    "partition": "tag_mod_r",
+    "r": 8,
+    "restart_policy": {
+      "max_restarts": 4,
+      "max_steps_per_restart": 1000000
+    },
+    "root_seed": "4514700228714965456",
+    "schema_version": "1.0.0",
+    "steps": [
+      {
+        "alpha": "1",
+        "beta": "39",
+        "point": {
+          "x": "218",
+          "y": "304"
+        }
+      },
+      {
+        "alpha": "5",
+        "beta": "27",
+        "point": {
+          "x": "429",
+          "y": "332"
+        }
+      },
+      {
+        "alpha": "6",
+        "beta": "36",
+        "point": {
+          "x": "19",
+          "y": "164"
+        }
+      },
+      {
+        "alpha": "19",
+        "beta": "48",
+        "point": {
+          "x": "410",
+          "y": "19"
+        }
+      },
+      {
+        "alpha": "47",
+        "beta": "31",
+        "point": {
+          "x": "278",
+          "y": "115"
+        }
+      },
+      {
+        "alpha": "56",
+        "beta": "14",
+        "point": {
+          "x": "178",
+          "y": "348"
+        }
+      },
+      {
+        "alpha": "57",
+        "beta": "29",
+        "point": {
+          "x": "263",
+          "y": "70"
+        }
+      },
+      {
+        "alpha": "57",
+        "beta": "32",
+        "point": {
+          "x": "150",
+          "y": "217"
+        }
+      }
+    ],
+    "subgroup_id": "subgroup-0000000078c3b00a-000009",
+    "tag_mapping": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+}
+

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-tick-request.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "executionArn",
+    "sequence"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-tick-request.1"
+    },
+    "executionArn": {
+      "type": "string",
+      "pattern": "^arn:aws:states:us-east-1:[0-9]{12}:execution:adaptive-rho-dev-adaptive-controller:[A-Za-z0-9_-]{1,80}$",
+      "not": {
+        "pattern": "[\\r\\n]"
+      }
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127
+    }
+  }
+}

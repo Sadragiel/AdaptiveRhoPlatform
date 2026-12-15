@@ -1,0 +1,16 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0.202@sha256:aabbef174ecb15ef9047574ae2d45a82479e670f62c0a1ad1fa6d623ee19e623 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet restore src/AdaptiveRho.Cli/AdaptiveRho.Cli.csproj --locked-mode \
+ && dotnet restore src/AdaptiveRho.Worker/AdaptiveRho.Worker.csproj --locked-mode \
+ && dotnet restore src/AdaptiveRho.ControlServer/AdaptiveRho.ControlServer.csproj --locked-mode
+RUN dotnet publish src/AdaptiveRho.Cli/AdaptiveRho.Cli.csproj -c Release --no-restore -o /publish/cli \
+ && dotnet publish src/AdaptiveRho.Worker/AdaptiveRho.Worker.csproj -c Release --no-restore -o /publish/worker \
+ && dotnet publish src/AdaptiveRho.ControlServer/AdaptiveRho.ControlServer.csproj -c Release --no-restore -o /publish/control
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0.2@sha256:af8751ab2accc4928c1e516652f686aa20f6c934f14b2fbc3c80926400980a94
+WORKDIR /workspace
+COPY --from=build /publish /app
+COPY schemas /workspace/schemas
+ENV ASPNETCORE_URLS=http://+:8080
+CMD ["dotnet", "/app/control/AdaptiveRho.ControlServer.dll"]

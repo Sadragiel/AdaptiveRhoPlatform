@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v2/walk-configuration.schema.json",
+  "title": "Native projective walk configuration v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "context_id",
+    "curve_id",
+    "subgroup_id",
+    "configuration_hash",
+    "partition",
+    "arithmetic_mode",
+    "root_seed",
+    "r",
+    "tag_mapping",
+    "feature_flags",
+    "restart_policy",
+    "steps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "candidate_id": {
+      "type": "string"
+    },
+    "context_id": {
+      "type": "string"
+    },
+    "curve_id": {
+      "type": "string"
+    },
+    "subgroup_id": {
+      "type": "string"
+    },
+    "configuration_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "partition": {
+      "enum": [
+        "x_mod_r",
+        "tag_mod_r"
+      ]
+    },
+    "arithmetic_mode": {
+      "enum": [
+        "native_jacobian_v2",
+        "native_edwards_v2"
+      ]
+    },
+    "root_seed": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "r": {
+      "enum": [
+        8,
+        16,
+        32,
+        64
+      ]
+    },
+    "tag_mapping": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 64,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 63
+      }
+    },
+    "feature_flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assert_invariant",
+        "negation_canonicalization",
+        "non_backtracking",
+        "reject_inverse_pairs",
+        "short_cycle_bound"
+      ],
+      "properties": {
+        "assert_invariant": {
+          "type": "boolean"
+        },
+        "negation_canonicalization": {
+          "type": "boolean"
+        },
+        "non_backtracking": {
+          "type": "boolean"
+        },
+        "reject_inverse_pairs": {
+          "type": "boolean"
+        },
+        "short_cycle_bound": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        }
+      }
+    },
+    "restart_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_steps_per_restart",
+        "max_restarts"
+      ],
+      "properties": {
+        "max_steps_per_restart": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_restarts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "alpha",
+          "beta",
+          "point"
+        ],
+        "properties": {
+          "alpha": {
+            "type": "string",
+            "pattern": "^-?[0-9]+$"
+          },
+          "beta": {
+            "type": "string",
+            "pattern": "^-?[0-9]+$"
+          },
+          "point": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "x",
+              "y"
+            ],
+            "properties": {
+              "x": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "y": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

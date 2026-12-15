@@ -1,0 +1,19 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"urn:adaptive-rho:14B.adaptive-host-runtime.1",
+ "title":"Image-installed actual controller and independent equation runtime pins",
+ "type":"object","additionalProperties":false,"required":["schemaVersion","controllerPins","equationPins"],
+ "properties":{
+  "schemaVersion":{"const":"14B.adaptive-host-runtime.1"},
+  "controllerPins":{"type":"object","minProperties":4,"maxProperties":32,
+   "required":["AdaptiveRho.Cli.dll","AdaptiveRho.Parallel.dll","AdaptiveRho.Cli.deps.json","AdaptiveRho.Cli.runtimeconfig.json"],
+   "propertyNames":{"pattern":"^[A-Za-z0-9._-]+\\.(dll|deps.json|runtimeconfig.json)$"},"additionalProperties":{"$ref":"#/$defs/hash"}},
+  "equationPins":{"type":"object","additionalProperties":false,
+   "required":["scripts/adaptive_result_equation.py","adaptive_rho/__init__.py","adaptive_rho/adaptive_result_equation.py","adaptive_rho/scientific_semantic_validator_v2.py"],
+   "properties":{
+    "scripts/adaptive_result_equation.py":{"$ref":"#/$defs/hash"},"adaptive_rho/__init__.py":{"$ref":"#/$defs/hash"},
+    "adaptive_rho/adaptive_result_equation.py":{"$ref":"#/$defs/hash"},"adaptive_rho/scientific_semantic_validator_v2.py":{"$ref":"#/$defs/hash"}
+   }}
+ },
+ "$defs":{"hash":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$","minLength":71,"maxLength":71}}
+}

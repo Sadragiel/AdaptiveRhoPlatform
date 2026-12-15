@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.local/schemas/v1/local-platform-config.schema.json",
+  "title": "Local reproducible platform configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "platform_version", "experiment_id", "root_seed", "output_root", "generation_config", "spectral_config", "selector_config", "model_root", "generation_output", "spectral_output", "selection_output", "selected_policy", "dp", "controller", "limits"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "platform_version": { "const": "step12.1" },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "root_seed": { "type": "integer", "minimum": 0 },
+    "output_root": { "type": "string", "pattern": "^artifacts/" },
+    "generation_config": { "type": "string", "minLength": 1 },
+    "spectral_config": { "type": "string", "minLength": 1 },
+    "selector_config": { "type": "string", "minLength": 1 },
+    "model_root": { "type": "string", "pattern": "^artifacts/" },
+    "generation_output": { "type": "string", "pattern": "^artifacts/" },
+    "spectral_output": { "type": "string", "pattern": "^artifacts/" },
+    "selection_output": { "type": "string", "pattern": "^artifacts/" },
+    "selected_policy": { "type": "string", "pattern": "^[a-z_]+\\.json$" },
+    "dp": {
+      "type": "object", "additionalProperties": false,
+      "required": ["worker_count", "walk_count", "distinguished_bits", "max_segment_steps", "batch_size", "queue_capacity", "lease_milliseconds", "max_lease_attempts", "durable_store"],
+      "properties": {
+        "worker_count": { "type": "integer", "minimum": 1, "maximum": 64 }, "walk_count": { "type": "integer", "minimum": 2 },
+        "distinguished_bits": { "type": "integer", "minimum": 1, "maximum": 63 }, "max_segment_steps": { "type": "integer", "minimum": 1 },
+        "batch_size": { "type": "integer", "minimum": 1 }, "queue_capacity": { "type": "integer", "minimum": 1 },
+        "lease_milliseconds": { "type": "integer", "minimum": 1 }, "max_lease_attempts": { "type": "integer", "minimum": 1 },
+        "durable_store": { "type": "boolean" }
+      }
+    },
+    "controller": {
+      "type": "object", "required": ["budget_limit_usd", "bounds"], "additionalProperties": false,
+      "properties": { "budget_limit_usd": { "type": "number", "exclusiveMinimum": 0 }, "bounds": { "type": "object" } }
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false, "required": ["maximum_output_bytes", "maximum_runtime_seconds"],
+      "properties": { "maximum_output_bytes": { "type": "integer", "minimum": 1 }, "maximum_runtime_seconds": { "type": "integer", "minimum": 1 } }
+    }
+  }
+}

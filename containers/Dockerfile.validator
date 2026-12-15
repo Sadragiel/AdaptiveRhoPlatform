@@ -1,0 +1,12 @@
+# Local build; publication requires separate reviewed approval.
+ARG PYTHON_RUNTIME=adaptive-rho-python:step12@sha256:6c2d4f5b98f66d77f3b0a180b0f382960c8266b9e363d7d40440e9922741eaf5
+FROM ${PYTHON_RUNTIME}
+USER 0:0
+COPY tooling/python/requirements-validator-runtime.lock /app/requirements-validator-runtime.lock
+RUN python -m pip install --no-cache-dir --only-binary=:all: --no-deps --require-hashes -r /app/requirements-validator-runtime.lock && python -m pip check
+COPY python/adaptive_rho /app/python/adaptive_rho
+ENV PYTHONPATH=/app/python PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+USER 65532:65532
+ENTRYPOINT ["python", "-m", "awslambdaric"]
+CMD ["adaptive_rho.scientific_validator_lambda_v2.handler"]

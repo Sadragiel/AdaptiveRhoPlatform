@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "candidate_id": "candidate-001",
+  "context_id": "ctx-small-001",
+  "curve_id": "curve-w17-001",
+  "subgroup_id": "subgroup-prime-001",
+  "configuration_hash": "sha256:16628b42a763c89b45677eb46b4443754ee20f39286f855e5cb132d16bedd926",
+  "partition": "x_mod_r",
+  "arithmetic_mode": "affine_weierstrass",
+  "root_seed": "42",
+  "r": 8,
+  "tag_mapping": [0, 1, 2, 3, 4, 5, 6, 7],
+  "feature_flags": {
+    "assert_invariant": false,
+    "negation_canonicalization": false,
+    "non_backtracking": false,
+    "reject_inverse_pairs": false,
+    "short_cycle_bound": 0
+  },
+  "restart_policy": {
+    "max_steps_per_restart": 256,
+    "max_restarts": 8
+  },
+  "steps": [
+    { "alpha": "1", "beta": "0", "point": { "x": "5", "y": "1" } },
+    { "alpha": "1", "beta": "0", "point": { "x": "5", "y": "1" } },
+    { "alpha": "1", "beta": "0", "point": { "x": "5", "y": "1" } },
+    { "alpha": "1", "beta": "0", "point": { "x": "5", "y": "1" } },
+    { "alpha": "1", "beta": "0", "point": { "x": "5", "y": "1" } },
+    { "alpha": "1", "beta": "0", "point": { "x": "5", "y": "1" } },
+    { "alpha": "1", "beta": "0", "point": { "x": "5", "y": "1" } },
+    { "alpha": "1", "beta": "0", "point": { "x": "5", "y": "1" } }
+  ]
+}

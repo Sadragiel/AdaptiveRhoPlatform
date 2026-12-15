@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "context": "short-weierstrass-gf17-a2-b2-prime-order-19",
+  "r": 8,
+  "seed": "1008",
+  "discrete_log": "7",
+  "configuration_hash": "sha256:e7c7e8d9442d381c90a77f967defc309414d09a41bf0859055b34f61980927dc",
+  "solve_status": "solved",
+  "steps": 6,
+  "restarts": 0,
+  "informative_collisions": 1,
+  "uninformative_collisions": 0,
+  "replay_signature": "sha256:b40f02233a9490a2bb34bfbd37000e85825bb9a7dd570c1259cb2fe28d4b9af4"
+}

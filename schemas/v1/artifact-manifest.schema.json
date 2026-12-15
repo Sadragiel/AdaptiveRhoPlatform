@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/artifact-manifest.schema.json",
+  "title": "Immutable artifact manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "experiment_id", "context_id", "curve_id", "subgroup_id", "configuration_hash", "media_type", "sha256", "byte_length", "uri", "code_revision"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "artifact_id": { "type": "string" },
+    "experiment_id": { "type": "string" },
+    "context_id": { "type": "string" },
+    "curve_id": { "type": "string" },
+    "subgroup_id": { "type": "string" },
+    "configuration_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "media_type": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "byte_length": { "type": "integer", "minimum": 0 },
+    "uri": { "type": "string", "minLength": 1 },
+    "code_revision": { "type": "string", "minLength": 7 }
+  }
+}

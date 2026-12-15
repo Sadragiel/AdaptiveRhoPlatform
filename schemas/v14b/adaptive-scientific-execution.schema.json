@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-scientific-execution.1",
+  "title": "adaptive-scientific-execution: shape only; trusted ancestry, actual controller, equation and digest checks still required",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "executionEnvironment",
+    "lineage",
+    "lineageHash",
+    "adaptiveCampaign",
+    "initialSessionHash",
+    "runtimeHash",
+    "runtimeInventoryHash",
+    "validatorSourceHash",
+    "report",
+    "attestations",
+    "equationVerified",
+    "discreteLog",
+    "billingVerified",
+    "metricsIndependentlyVerified"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-scientific-execution.1"
+    },
+    "executionEnvironment": {
+      "enum": [
+        "local-simulation",
+        "aws"
+      ]
+    },
+    "lineage": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-scientific-lineage.1"
+    },
+    "lineageHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "adaptiveCampaign": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "initialSessionHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "runtimeHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "runtimeInventoryHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "validatorSourceHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "report": {
+      "allOf": [
+        {
+          "$ref": "urn:adaptive-rho:14B.adaptive-campaign-report.1"
+        },
+        {
+          "properties": {
+            "status": {
+              "const": "completed"
+            }
+          }
+        }
+      ]
+    },
+    "attestations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token",
+          "dispatchHash",
+          "taskId",
+          "outcome",
+          "equation"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "dispatchHash": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$",
+            "minLength": 71,
+            "maxLength": 71
+          },
+          "taskId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "outcome": {
+            "enum": [
+              "failed",
+              "completed"
+            ]
+          },
+          "equation": {
+            "anyOf": [
+              {
+                "$ref": "urn:adaptive-rho:14B.adaptive-equation.1"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "failed"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "equation": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "equation": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "equationVerified": {
+      "type": "boolean"
+    },
+    "discreteLog": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(0|[1-9][0-9]{0,3})$",
+      "maxLength": 4
+    },
+    "billingVerified": {
+      "const": false
+    },
+    "metricsIndependentlyVerified": {
+      "const": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "equationVerified": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "discreteLog": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "discreteLog": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

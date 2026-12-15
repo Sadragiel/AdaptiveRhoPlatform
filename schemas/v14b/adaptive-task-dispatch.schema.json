@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-dispatch.1",
+  "title": "Immutable adaptive dispatch intent; not independent launch authority",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "campaign", "token", "fence", "planHash", "epochId", "experimentId", "configurationHash", "executionProfileHash", "partition", "logicalPartitions", "runtime", "input", "deadline"],
+  "properties": {
+    "schemaVersion": {"const": "14B.adaptive-dispatch.1"},
+    "campaign": {"$ref": "#/$defs/id"}, "epochId": {"$ref": "#/$defs/id"}, "experimentId": {"$ref": "#/$defs/id"},
+    "token": {"type": "string", "pattern": "^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$", "minLength": 36, "maxLength": 36},
+    "fence": {"type": "integer", "minimum": 1, "maximum": 16},
+    "planHash": {"$ref": "#/$defs/hash"}, "configurationHash": {"$ref": "#/$defs/hash"}, "executionProfileHash": {"$ref": "#/$defs/hash"},
+    "partition": {"type": "integer", "minimum": 0, "maximum": 1},
+    "logicalPartitions": {"type": "integer", "minimum": 1, "maximum": 2},
+    "deadline": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "runtime": {"$ref": "#/$defs/runtime"}, "input": {"$ref": "#/$defs/input"}
+  },
+  "allOf": [{"if": {"properties": {"logicalPartitions": {"const": 1}}}, "then": {"properties": {"partition": {"const": 0}}}}],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "minLength": 1, "maxLength": 128},
+    "hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "minLength": 71, "maxLength": 71},
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cluster", "taskDefinition", "imageDigest", "codeRevision", "workerDllSha256", "taskRole", "executionRole", "subnetIds", "securityGroupId", "bucket", "taskSeconds", "stopGraceSeconds"],
+      "properties": {
+        "cluster": {"type": "string", "pattern": "^arn:aws:ecs:us-east-1:[0-9]{12}:cluster/adaptive-rho-dev-execution$"},
+        "taskDefinition": {"type": "string", "pattern": "^arn:aws:ecs:us-east-1:[0-9]{12}:task-definition/adaptive-rho-dev-adaptive-execution:[1-9][0-9]*$"},
+        "imageDigest": {"$ref": "#/$defs/hash"}, "workerDllSha256": {"$ref": "#/$defs/hash"},
+        "codeRevision": {"type": "string", "pattern": "^[a-f0-9]{40}$", "minLength": 40, "maxLength": 40},
+        "taskRole": {"type": "string", "pattern": "^arn:aws:iam::[0-9]{12}:role/adaptive-rho-dev-adaptive-worker$"},
+        "executionRole": {"type": "string", "pattern": "^arn:aws:iam::[0-9]{12}:role/adaptive-rho-dev-adaptive-task-execution$"},
+        "subnetIds": {"type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": {"type": "string", "pattern": "^subnet-[a-f0-9]{8,17}$"}},
+        "securityGroupId": {"type": "string", "pattern": "^sg-[a-f0-9]{8,17}$"},
+        "bucket": {"type": "string", "pattern": "^adaptive-rho-dev-artifacts-[0-9]{12}-us-east-1$"},
+        "taskSeconds": {"type": "integer", "minimum": 1, "maximum": 600},
+        "stopGraceSeconds": {"type": "integer", "minimum": 1, "maximum": 120}
+      }
+    },
+    "input": {
+      "type": "object", "additionalProperties": false, "required": ["key", "version", "sha256", "bytes"],
+      "properties": {
+        "key": {"type": "string", "pattern": "^adaptive/[A-Za-z0-9][A-Za-z0-9._-]{0,127}/[A-Za-z0-9][A-Za-z0-9._-]{0,127}/inputs/[a-f0-9]{64}\\.json$"},
+        "version": {"type": "string", "minLength": 1, "maxLength": 1024, "not": {"enum": ["null"]}, "pattern": "^[^\\r\\n]+$"},
+        "sha256": {"$ref": "#/$defs/hash"}, "bytes": {"type": "integer", "minimum": 1, "maximum": 12582912}
+      }
+    }
+  }
+}

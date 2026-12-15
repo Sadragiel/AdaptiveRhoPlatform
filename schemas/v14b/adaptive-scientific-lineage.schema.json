@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-scientific-lineage.1",
+  "title": "adaptive-scientific-lineage: shape only; trusted ancestry, actual controller, equation and digest checks still required",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "campaign",
+    "campaignConfigurationHash",
+    "campaignRevision",
+    "campaignDigest",
+    "deadline",
+    "dependencies",
+    "policy",
+    "modelHash",
+    "contextId",
+    "contextHash",
+    "policyHash",
+    "walkConfigurationHash",
+    "sourceBundleHash",
+    "sourceExperimentId",
+    "codeRevision"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-scientific-lineage.1"
+    },
+    "campaign": {
+      "type": "string",
+      "pattern": "^v2-[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "minLength": 1,
+      "maxLength": 127
+    },
+    "campaignConfigurationHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "campaignRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "campaignDigest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "deadline": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "dependencies": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stage",
+            "experiment_id",
+            "configuration_hash",
+            "key",
+            "version_id",
+            "sha256"
+          ],
+          "properties": {
+            "stage": {
+              "const": "generation"
+            },
+            "experiment_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "configuration_hash": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "version_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024,
+              "not": {
+                "const": "null"
+              }
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "minLength": 71,
+              "maxLength": 71
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stage",
+            "experiment_id",
+            "configuration_hash",
+            "key",
+            "version_id",
+            "sha256"
+          ],
+          "properties": {
+            "stage": {
+              "const": "evaluation"
+            },
+            "experiment_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "configuration_hash": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "version_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024,
+              "not": {
+                "const": "null"
+              }
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "minLength": 71,
+              "maxLength": 71
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stage",
+            "experiment_id",
+            "configuration_hash",
+            "key",
+            "version_id",
+            "sha256"
+          ],
+          "properties": {
+            "stage": {
+              "const": "training"
+            },
+            "experiment_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "configuration_hash": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "version_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024,
+              "not": {
+                "const": "null"
+              }
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "minLength": 71,
+              "maxLength": 71
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stage",
+            "experiment_id",
+            "configuration_hash",
+            "key",
+            "version_id",
+            "sha256"
+          ],
+          "properties": {
+            "stage": {
+              "const": "selection"
+            },
+            "experiment_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "configuration_hash": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "minLength": 71,
+              "maxLength": 71
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            "version_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024,
+              "not": {
+                "const": "null"
+              }
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$",
+              "minLength": 71,
+              "maxLength": 71
+            }
+          }
+        }
+      ],
+      "items": false
+    },
+    "policy": {
+      "enum": [
+        "random",
+        "hand_authored",
+        "neural_only",
+        "sampled_oracle",
+        "exact_oracle",
+        "multi_criteria"
+      ]
+    },
+    "modelHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "contextId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "contextHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "policyHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "walkConfigurationHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "sourceBundleHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "sourceExperimentId": {
+      "type": "string",
+      "pattern": "^as-[a-f0-9]{29}$",
+      "minLength": 32,
+      "maxLength": 32
+    },
+    "codeRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$",
+      "minLength": 40,
+      "maxLength": 40
+    }
+  }
+}

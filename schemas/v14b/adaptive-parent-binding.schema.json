@@ -1,0 +1,21 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"urn:adaptive-rho:14B.adaptive-parent-binding.1",
+ "title":"Opt-in adaptive completion binding; not a grant or funding instruction",
+ "type":"object","additionalProperties":false,
+ "required":["schemaVersion","parentCampaign","configurationHash","parentDigest","parentRevision","adaptiveCampaign","grantHash","initialSessionHash","lineageHash","runtimeHash","runtimeInventoryHash","validatorSourceHash","inputDigest","workflowExecutionArn","producerImageDigest","deadline","executionEnvironment"],
+ "properties":{
+  "schemaVersion":{"const":"14B.adaptive-parent-binding.1"},
+  "parentCampaign":{"type":"string","pattern":"^v2-[A-Za-z0-9][A-Za-z0-9._-]{0,123}$","not":{"pattern":"[\\r\\n]"}},
+  "configurationHash":{"$ref":"#/$defs/hash"},"parentDigest":{"$ref":"#/$defs/hash"},
+  "parentRevision":{"type":"integer","minimum":0,"maximum":9007199254740991},
+  "adaptiveCampaign":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$","not":{"pattern":"[\\r\\n]"}},
+  "grantHash":{"$ref":"#/$defs/hash"},"initialSessionHash":{"$ref":"#/$defs/hash"},"lineageHash":{"$ref":"#/$defs/hash"},
+  "runtimeHash":{"$ref":"#/$defs/hash"},"runtimeInventoryHash":{"$ref":"#/$defs/hash"},"validatorSourceHash":{"$ref":"#/$defs/hash"},
+  "inputDigest":{"$ref":"#/$defs/hash"},"producerImageDigest":{"$ref":"#/$defs/hash"},
+  "workflowExecutionArn":{"type":"string","pattern":"^arn:aws:states:us-east-1:[0-9]{12}:execution:adaptive-rho-dev-scientific-v2:[A-Za-z0-9_-]{1,80}$","not":{"pattern":"[\\r\\n]"}},
+  "deadline":{"type":"integer","minimum":1,"maximum":9007199254740991},
+  "executionEnvironment":{"enum":["local-simulation","aws"]}
+ },
+ "$defs":{"hash":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$","minLength":71,"maxLength":71}}
+}

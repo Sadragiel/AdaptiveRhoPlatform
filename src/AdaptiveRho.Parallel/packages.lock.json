@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "adaptiverho.curves": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Domain": "[1.0.0, )",
+          "AdaptiveRho.FieldArithmetic": "[1.0.0, )"
+        }
+      },
+      "adaptiverho.domain": {
+        "type": "Project"
+      },
+      "adaptiverho.fieldarithmetic": {
+        "type": "Project"
+      },
+      "adaptiverho.solvers": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Curves": "[1.0.0, )",
+          "AdaptiveRho.Domain": "[1.0.0, )",
+          "AdaptiveRho.Walks": "[1.0.0, )"
+        }
+      },
+      "adaptiverho.walks": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Curves": "[1.0.0, )",
+          "AdaptiveRho.Domain": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

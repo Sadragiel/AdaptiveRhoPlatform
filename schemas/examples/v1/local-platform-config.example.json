@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0", "platform_version": "step12.1", "experiment_id": "example", "root_seed": 1,
+  "output_root": "artifacts/local/example", "generation_config": "configs/generation/step06-smoke.json",
+  "spectral_config": "configs/spectral/step07-smoke.json", "selector_config": "configs/selection/step09-smoke.json",
+  "model_root": "artifacts/models/step08-calibration", "generation_output": "artifacts/local/example/stages/generated",
+  "spectral_output": "artifacts/local/example/stages/labeled", "selection_output": "artifacts/local/example/stages/selections",
+  "selected_policy": "multi_criteria.json",
+  "dp": { "worker_count": 2, "walk_count": 16, "distinguished_bits": 3, "max_segment_steps": 128, "batch_size": 4, "queue_capacity": 4, "lease_milliseconds": 2000, "max_lease_attempts": 3, "durable_store": true },
+  "controller": { "budget_limit_usd": 20, "bounds": {} },
+  "limits": { "maximum_output_bytes": 20000000, "maximum_runtime_seconds": 600 }
+}

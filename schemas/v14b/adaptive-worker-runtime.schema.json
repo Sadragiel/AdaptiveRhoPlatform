@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:adaptive-rho:14B.adaptive-worker-runtime.1",
+  "type":"object","additionalProperties":false,"required":["schemaVersion","pins"],
+  "properties":{
+    "schemaVersion":{"const":"14B.adaptive-worker-runtime.1"},
+    "pins":{"type":"object","minProperties":4,
+      "required":["AdaptiveRho.Worker.dll","AdaptiveRho.Parallel.dll","AdaptiveRho.Worker.deps.json","AdaptiveRho.Worker.runtimeconfig.json"],
+      "propertyNames":{"pattern":"^[A-Za-z0-9_.-]+\\.(dll|deps\\.json|runtimeconfig\\.json)$"},
+      "additionalProperties":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$","minLength":71,"maxLength":71}}
+  }
+}

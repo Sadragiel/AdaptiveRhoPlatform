@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "runner_version": "step10.1",
+  "experiment_id": "step10-example",
+  "context_path": "artifacts/generated/example/contexts/000000.json",
+  "selected_policy_path": "artifacts/selections/example/multi_criteria.json",
+  "expected_policy_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "output_root": "artifacts/parallel/example",
+  "worker_count": 8,
+  "walk_count": 512,
+  "distinguished_bits": 8,
+  "max_segment_steps": 4096,
+  "batch_size": 16,
+  "queue_capacity": 32,
+  "lease_milliseconds": 30000,
+  "max_lease_attempts": 3,
+  "durable_store": true
+}

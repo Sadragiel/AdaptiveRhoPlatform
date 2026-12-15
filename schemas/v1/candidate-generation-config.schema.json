@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/candidate-generation-config.schema.json",
+  "title": "Candidate generation run configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "experiment_id", "root_seed", "context_count", "minimum_field_bits", "maximum_field_bits", "context_mode", "r_values", "pool_size_per_context_per_r", "families", "reject_inverse_pairs", "short_cycle_bound", "output_root"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "generator_version": { "const": "step06.1" },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "root_seed": { "type": "integer", "minimum": 0 },
+    "context_count": { "type": "integer", "minimum": 1 },
+    "minimum_field_bits": { "type": "integer", "minimum": 8, "maximum": 20 },
+    "maximum_field_bits": { "type": "integer", "minimum": 8, "maximum": 20 },
+    "context_mode": { "enum": ["weierstrass", "edwards_convertible", "mixed"] },
+    "r_values": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": [8, 16, 32, 64] } },
+    "pool_size_per_context_per_r": { "type": "integer", "minimum": 1 },
+    "families": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["random", "structured"] } },
+    "reject_inverse_pairs": { "type": "boolean" },
+    "short_cycle_bound": { "type": "integer", "minimum": 0, "maximum": 4 },
+    "output_root": { "type": "string", "pattern": "^artifacts/" }
+  }
+}

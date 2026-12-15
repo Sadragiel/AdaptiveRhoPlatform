@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "evaluator_version": "step07.1",
+  "candidate_id": "candidate-001",
+  "context_id": "ctx-small-001",
+  "curve_id": "curve-w17-001",
+  "subgroup_id": "subgroup-prime-001",
+  "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "split": "train",
+  "family": "random",
+  "r": 8,
+  "cheap_features": { "requires_transition_matrix": false },
+  "exact_result": { "status": "ok", "exact_spectral_gap": 0.25 },
+  "sampled_estimates": [{ "status": "ok", "fidelity_level": 0, "sample_count": 128, "sampled_spectral_gap_mean": 0.24 }],
+  "adaptive_stop_reason": "top_k_resolved"
+}

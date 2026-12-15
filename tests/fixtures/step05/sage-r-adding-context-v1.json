@@ -1,0 +1,46 @@
+{
+  "curve": {
+    "a": "3",
+    "b": "17",
+    "full_order": "107",
+    "generator": {
+      "x": "0",
+      "y": "44"
+    },
+    "generator_order": "107",
+    "known_targets": [
+      {
+        "point": {
+          "x": "0",
+          "y": "44"
+        },
+        "scalar": "1"
+      },
+      {
+        "point": {
+          "x": "47",
+          "y": "31"
+        },
+        "scalar": "7"
+      },
+      {
+        "point": {
+          "x": "89",
+          "y": "77"
+        },
+        "scalar": "53"
+      },
+      {
+        "point": {
+          "x": "0",
+          "y": "57"
+        },
+        "scalar": "106"
+      }
+    ],
+    "modulus": "101"
+  },
+  "generator": "SageMath",
+  "generator_version": "10.9",
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "experiment_id": "experiment-001",
+  "context_id": "ctx-small-001",
+  "curve_id": "curve-w17-001",
+  "subgroup_id": "subgroup-prime-001",
+  "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "execution_target": "local",
+  "root_seed": "20260905",
+  "status": "planned",
+  "code_revision": "6d7b466"
+}

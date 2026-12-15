@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "selector_version": "step09.1",
+  "experiment_id": "pre-pilot-calibration",
+  "root_seed": 202609180044,
+  "candidate_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/generation",
+  "model_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/model",
+  "output_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/selection",
+  "context_indices": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "allowed_r": [
+    8
+  ],
+  "neural_top_k": 2,
+  "tie_tolerance": 0.000001,
+  "sample_counts": [
+    128,
+    512
+  ],
+  "sample_repeats": 2,
+  "confidence_half_width": 0.1,
+  "exact_max_subgroup_order": 8192,
+  "enable_exact_oracle": true,
+  "probe_steps": 0,
+  "probe_repeats": 0,
+  "hand_authored_candidate_ids": [
+    "cand-0000002f2c72bd8c-000016-r08-000001",
+    "cand-0000002f2c72bd8c-000017-r08-000001",
+    "cand-0000002f2c72bd8c-000018-r08-000001",
+    "cand-0000002f2c72bd8c-000019-r08-000001"
+  ],
+  "weights": {
+    "spectral": 1,
+    "entropy": 0,
+    "short_cycle": 0,
+    "arithmetic": 0,
+    "uncertainty": 0,
+    "probe": 0
+  }
+}

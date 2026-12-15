@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/distinguished-point.schema.json",
+  "title": "Distinguished point record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "experiment_id", "walk_id", "context_id", "curve_id", "subgroup_id", "configuration_hash", "x", "y", "alpha", "beta", "step_count", "distinguished_bits"],
+  "properties": {
+    "schema_version": { "enum": ["1.0.0", "1.1.0"] },
+    "experiment_id": { "type": "string" },
+    "walk_id": { "type": "string" },
+    "context_id": { "type": "string" },
+    "curve_id": { "type": "string" },
+    "subgroup_id": { "type": "string" },
+    "configuration_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "x": { "type": "string" },
+    "y": { "type": "string" },
+    "alpha": { "type": "string" },
+    "beta": { "type": "string" },
+    "step_count": { "type": "integer", "minimum": 0 },
+    "distinguished_bits": { "type": "integer", "minimum": 1 },
+    "worker_id": { "type": "string", "minLength": 1 },
+    "segment_id": { "type": "string", "minLength": 1 },
+    "lease_attempt": { "type": "integer", "minimum": 1 },
+    "segment_start_alpha": { "type": "string", "pattern": "^-?(0|[1-9][0-9]*)$" },
+    "segment_start_beta": { "type": "string", "pattern": "^-?(0|[1-9][0-9]*)$" },
+    "segment_steps": { "type": "integer", "minimum": 1 },
+    "record_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  },
+  "allOf": [{
+    "if": { "properties": { "schema_version": { "const": "1.1.0" } } },
+    "then": { "required": ["worker_id", "segment_id", "lease_attempt", "segment_start_alpha", "segment_start_beta", "segment_steps", "record_id"] }
+  }]
+}

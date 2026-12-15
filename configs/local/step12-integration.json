@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "platform_version": "step12.1",
+  "experiment_id": "step12-integration",
+  "root_seed": 2026090512,
+  "output_root": "artifacts/local/step12-integration",
+  "generation_config": "configs/generation/step06-smoke.json",
+  "spectral_config": "configs/spectral/step07-smoke.json",
+  "selector_config": "configs/selection/step09-smoke.json",
+  "model_root": "artifacts/models/step08-calibration",
+  "generation_output": "artifacts/local/step12-integration/stages/generated",
+  "spectral_output": "artifacts/local/step12-integration/stages/labeled",
+  "selection_output": "artifacts/local/step12-integration/stages/selections",
+  "selected_policy": "multi_criteria.json",
+  "dp": {
+    "worker_count": 8,
+    "walk_count": 1024,
+    "distinguished_bits": 3,
+    "max_segment_steps": 2048,
+    "batch_size": 32,
+    "queue_capacity": 16,
+    "lease_milliseconds": 3000,
+    "max_lease_attempts": 3,
+    "durable_store": true
+  },
+  "controller": {
+    "budget_limit_usd": 20,
+    "bounds": {
+      "minimum_distinguished_bits": 2,
+      "maximum_distinguished_bits": 30,
+      "minimum_batch_size": 1,
+      "maximum_batch_size": 1024,
+      "minimum_workers": 1,
+      "maximum_workers": 8,
+      "minimum_task_allocation": 1,
+      "maximum_task_allocation": 8,
+      "minimum_restart_limit": 1,
+      "maximum_restart_limit": 32,
+      "minimum_samples": 3,
+      "moving_window": 3,
+      "hysteresis_windows": 2,
+      "cooldown_windows": 2,
+      "maximum_queue_utilization": 0.8,
+      "maximum_store_latency_milliseconds": 50,
+      "maximum_memory_megabytes": 1024,
+      "budget_stop_fraction": 0.95,
+      "budget_scale_down_fraction": 0.8
+    }
+  },
+  "limits": {
+    "maximum_output_bytes": 40000000,
+    "maximum_runtime_seconds": 1200
+  }
+}

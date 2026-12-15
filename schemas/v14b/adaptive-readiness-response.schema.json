@@ -1,0 +1,12 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:adaptive-rho:14B.adaptive-readiness-response.1",
+  "type":"object","additionalProperties":false,
+  "required":["schemaVersion","ready","dispatchHash","deadline"],
+  "properties":{
+    "schemaVersion":{"const":"14B.adaptive-readiness-response.1"},
+    "ready":{"type":"boolean"},
+    "dispatchHash":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$","minLength":71,"maxLength":71},
+    "deadline":{"type":"integer","minimum":1,"maximum":9007199254740991}
+  }
+}

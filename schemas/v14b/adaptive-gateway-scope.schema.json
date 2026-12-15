@@ -1,0 +1,21 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"urn:adaptive-rho:14B.adaptive-gateway-scope.1",
+ "title":"Deployment-only gateway scope; no event-selected resources or grants",
+ "type":"object","additionalProperties":false,"required":["schemaVersion","campaign","grantHash","identity","maximumSamples","progressIntervalMilliseconds"],
+ "properties":{
+  "schemaVersion":{"const":"14B.adaptive-gateway-scope.1"},
+  "campaign":{"$ref":"urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/id"},
+  "grantHash":{"$ref":"urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"},
+  "maximumSamples":{"type":"integer","minimum":2,"maximum":128},
+  "progressIntervalMilliseconds":{"type":"integer","minimum":100,"maximum":60000},
+  "identity":{"type":"object","additionalProperties":false,"required":["runtime","roleId","functionAliasArn","functionVersion","urlDomain"],
+   "properties":{
+    "runtime":{"$ref":"urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/runtime"},
+    "roleId":{"type":"string","pattern":"^AROA[A-Z0-9]{17}$","minLength":21,"maxLength":21},
+    "functionAliasArn":{"type":"string","pattern":"^arn:aws:lambda:us-east-1:[0-9]{12}:function:adaptive-rho-dev-adaptive-gateway:worker-ingress$","not":{"pattern":"[\\r\\n]"}},
+    "functionVersion":{"type":"string","pattern":"^[1-9][0-9]{0,8}$","maxLength":9,"not":{"pattern":"[\\r\\n]"}},
+    "urlDomain":{"type":"string","pattern":"^[a-z0-9]{1,64}\\.lambda-url\\.us-east-1\\.on\\.aws$","not":{"pattern":"[\\r\\n]"}}
+   }}
+ }
+}

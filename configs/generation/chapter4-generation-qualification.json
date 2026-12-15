@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "generator_version": "chapter4-contexts.1",
+  "experiment_id": "chapter4-local-qualification-20261207",
+  "root_seed": 202612070401,
+  "context_count": 40,
+  "minimum_field_bits": 12,
+  "maximum_field_bits": 13,
+  "context_mode": "mixed",
+  "r_values": [
+    8,
+    16,
+    32
+  ],
+  "pool_size_per_context_per_r": 32,
+  "families": [
+    "random",
+    "structured"
+  ],
+  "reject_inverse_pairs": true,
+  "short_cycle_bound": 0,
+  "output_root": "artifacts/research-to-report/20261207-chapter4-local-v1/dataset-qualification"
+}

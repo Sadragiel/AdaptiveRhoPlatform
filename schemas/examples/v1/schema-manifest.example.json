@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "release": "v1",
+  "schemas": [
+    "artifact-manifest.schema.json",
+    "candidate-generation-config.schema.json",
+    "candidate.schema.json",
+    "cloud-runtime-config.schema.json",
+    "controller-simulation.schema.json",
+    "context.schema.json",
+    "distinguished-point.schema.json",
+    "distinguished-search-config.schema.json",
+    "experiment.schema.json",
+    "local-platform-config.schema.json",
+    "metrics.schema.json",
+    "neural-training-config.schema.json",
+    "schema-manifest.schema.json",
+    "selector-config.schema.json",
+    "spectral-evaluation-config.schema.json",
+    "spectral-label.schema.json",
+    "walk-configuration.schema.json"
+  ]
+}

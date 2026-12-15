@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/candidate.schema.json",
+  "title": "Validated r-adding candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "candidate_id", "context_id", "curve_id", "subgroup_id", "configuration_hash", "split", "family", "candidate_seed", "r", "steps", "validation_status"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "candidate_id": { "type": "string" },
+    "context_id": { "type": "string" },
+    "curve_id": { "type": "string" },
+    "subgroup_id": { "type": "string" },
+    "configuration_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "split": { "enum": ["train", "validation", "test"] },
+    "family": { "enum": ["random", "structured"] },
+    "candidate_seed": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+    "r": { "enum": [8, 16, 32, 64] },
+    "steps": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alpha", "beta", "x", "y"],
+        "properties": {
+          "alpha": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+          "beta": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+          "x": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+          "y": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" }
+        }
+      }
+    },
+    "validation_status": { "const": "valid" }
+  }
+}

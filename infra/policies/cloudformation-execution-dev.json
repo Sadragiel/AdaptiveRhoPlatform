@@ -1,0 +1,92 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageSynthesizedDevServices",
+      "Effect": "Allow",
+      "Action": [
+        "apigateway:DELETE", "apigateway:GET", "apigateway:PATCH", "apigateway:POST", "apigateway:PUT",
+        "budgets:ModifyBudget", "budgets:ViewBudget",
+        "cloudwatch:DeleteAlarms", "cloudwatch:DeleteDashboards", "cloudwatch:DescribeAlarms", "cloudwatch:PutDashboard", "cloudwatch:PutMetricAlarm", "cloudwatch:TagResource", "cloudwatch:UntagResource",
+        "dynamodb:CreateTable", "dynamodb:DeleteTable", "dynamodb:DescribeContinuousBackups", "dynamodb:DescribeTable", "dynamodb:DescribeTimeToLive", "dynamodb:TagResource", "dynamodb:UntagResource", "dynamodb:UpdateContinuousBackups", "dynamodb:UpdateTable", "dynamodb:UpdateTimeToLive",
+        "lambda:AddPermission", "lambda:CreateFunction", "lambda:DeleteFunction", "lambda:GetFunction", "lambda:GetFunctionConfiguration", "lambda:ListTags", "lambda:RemovePermission", "lambda:TagResource", "lambda:UntagResource", "lambda:UpdateFunctionCode", "lambda:UpdateFunctionConfiguration",
+        "logs:CreateLogDelivery", "logs:CreateLogGroup", "logs:DeleteLogGroup", "logs:DeleteRetentionPolicy", "logs:DescribeIndexPolicies", "logs:DescribeLogGroups", "logs:DescribeResourcePolicies", "logs:ListTagsForResource", "logs:PutResourcePolicy", "logs:PutRetentionPolicy", "logs:TagResource", "logs:UntagResource",
+        "s3:CreateBucket", "s3:DeleteBucket", "s3:DeleteBucketPolicy", "s3:GetBucketLocation", "s3:GetBucketOwnershipControls", "s3:GetBucketPolicy", "s3:GetBucketPublicAccessBlock", "s3:GetBucketTagging", "s3:GetBucketVersioning", "s3:GetEncryptionConfiguration", "s3:GetLifecycleConfiguration", "s3:PutBucketOwnershipControls", "s3:PutBucketPolicy", "s3:PutBucketPublicAccessBlock", "s3:PutBucketTagging", "s3:PutBucketVersioning", "s3:PutEncryptionConfiguration", "s3:PutLifecycleConfiguration",
+        "sqs:CreateQueue", "sqs:DeleteQueue", "sqs:GetQueueAttributes", "sqs:GetQueueUrl", "sqs:ListQueueTags", "sqs:SetQueueAttributes", "sqs:TagQueue", "sqs:UntagQueue",
+        "states:CreateStateMachine", "states:DeleteStateMachine", "states:DescribeStateMachine", "states:ListTagsForResource", "states:TagResource", "states:UntagResource", "states:UpdateStateMachine"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ManageSynthesizedDevRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole", "iam:DeleteRole", "iam:DeleteRolePolicy", "iam:GetRole", "iam:GetRolePolicy", "iam:ListAttachedRolePolicies", "iam:ListRolePolicies", "iam:PutRolePolicy", "iam:TagRole", "iam:UntagRole", "iam:UpdateAssumeRolePolicy", "iam:UpdateRole", "iam:UpdateRoleDescription"
+      ],
+      "Resource": "arn:aws:iam::*:role/adaptive-rho-dev-*"
+    },
+    {
+      "Sid": "PassOnlySynthesizedDevRoles",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::*:role/adaptive-rho-dev-*",
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": ["ecs-tasks.amazonaws.com", "lambda.amazonaws.com", "states.amazonaws.com"]
+        }
+      }
+    },
+    {
+      "Sid": "ReadCdkBootstrapVersion",
+      "Effect": "Allow",
+      "Action": ["ssm:GetParameter", "ssm:GetParameters"],
+      "Resource": "arn:aws:ssm:us-east-1:*:parameter/cdk-bootstrap/hnb659fds/version"
+    },
+    {
+      "Sid": "ReadCdkDeploymentAssets",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::cdk-hnb659fds-assets-ACCOUNT_ID-us-east-1/*"
+    },
+    {
+      "Sid": "RemoveLogDeliveryInApprovedRegion",
+      "Effect": "Allow",
+      "Action": ["logs:ListLogDeliveries", "logs:DeleteLogDelivery", "logs:GetLogDelivery", "logs:UpdateLogDelivery"],
+      "Resource": "*",
+      "Condition": {"StringEquals": {"aws:RequestedRegion": "us-east-1"}}
+    },
+    {
+      "Sid": "ReadDevAlarmTagsForDrift",
+      "Effect": "Allow",
+      "Action": "cloudwatch:ListTagsForResource",
+      "Resource": "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:adaptive-rho-dev-*"
+    },
+    {
+      "Sid": "ReadDevDashboardForDrift",
+      "Effect": "Allow",
+      "Action": ["cloudwatch:GetDashboard", "cloudwatch:ListTagsForResource"],
+      "Resource": "arn:aws:cloudwatch::ACCOUNT_ID:dashboard/adaptive-rho-dev-operations"
+    },
+    {
+      "Sid": "ReadDevApiLambdaPolicyForDrift",
+      "Effect": "Allow",
+      "Action": "lambda:GetPolicy",
+      "Resource": "arn:aws:lambda:us-east-1:ACCOUNT_ID:function:adaptive-rho-dev-api"
+    },
+    {
+      "Sid": "ReadDevTableTagsForDrift",
+      "Effect": "Allow",
+      "Action": "dynamodb:ListTagsOfResource",
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/adaptive-rho-dev-control-metadata",
+        "arn:aws:dynamodb:us-east-1:ACCOUNT_ID:table/adaptive-rho-dev-distinguished-points"
+      ]
+    },
+    {
+      "Sid": "TagOnlyDevEnvironmentBudget",
+      "Effect": "Allow",
+      "Action": "budgets:TagResource",
+      "Resource": "arn:aws:budgets::*:budget/adaptive-rho-dev-monthly-5usd"
+    }
+  ]
+}

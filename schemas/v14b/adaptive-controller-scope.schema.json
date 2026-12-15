@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-controller-scope.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "campaign",
+    "grantHash",
+    "initialSessionHash",
+    "runtime",
+    "runtimeInventoryHash",
+    "sourceBundleHash",
+    "sourceExperimentId",
+    "configurationHash",
+    "functionArn",
+    "functionVersion",
+    "executionArn",
+    "maximumSamples",
+    "progressIntervalMilliseconds",
+    "deadline",
+    "maximumTicks",
+    "maximumStarts",
+    "maximumWorkers",
+    "cost"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-controller-scope.1"
+    },
+    "campaign": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/id"
+    },
+    "grantHash": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+    },
+    "initialSessionHash": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+    },
+    "runtime": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/runtime"
+    },
+    "runtimeInventoryHash": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+    },
+    "sourceBundleHash": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+    },
+    "sourceExperimentId": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/id"
+    },
+    "configurationHash": {
+      "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+    },
+    "functionArn": {
+      "type": "string",
+      "pattern": "^arn:aws:lambda:us-east-1:[0-9]{12}:function:adaptive-rho-dev-adaptive-controller:[1-9][0-9]{0,8}$",
+      "not": {
+        "pattern": "[\\r\\n]"
+      }
+    },
+    "functionVersion": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,8}$",
+      "not": {
+        "pattern": "[\\r\\n]"
+      }
+    },
+    "executionArn": {
+      "type": "string",
+      "pattern": "^arn:aws:states:us-east-1:[0-9]{12}:execution:adaptive-rho-dev-adaptive-controller:[A-Za-z0-9_-]{1,80}$",
+      "not": {
+        "pattern": "[\\r\\n]"
+      }
+    },
+    "maximumSamples": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 128
+    },
+    "progressIntervalMilliseconds": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 60000
+    },
+    "deadline": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "maximumTicks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128
+    },
+    "maximumStarts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "maximumWorkers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceHash",
+        "fixedMicroUsd",
+        "perTickMicroUsd",
+        "perStartMicroUsd",
+        "maximumMicroUsd"
+      ],
+      "properties": {
+        "evidenceHash": {
+          "$ref": "urn:adaptive-rho:14B.adaptive-dispatch.1#/$defs/hash"
+        },
+        "fixedMicroUsd": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "perTickMicroUsd": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "perStartMicroUsd": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "maximumMicroUsd": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      }
+    }
+  }
+}

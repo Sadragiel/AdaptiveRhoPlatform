@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "selector_version": "step09.1",
+  "experiment_id": "step09-smoke",
+  "root_seed": 2026090609,
+  "candidate_root": "artifacts/generated/step06-smoke",
+  "model_root": "artifacts/models/step08-calibration",
+  "output_root": "artifacts/selections/step09-smoke",
+  "context_indices": [0, 1],
+  "allowed_r": [8, 16, 32, 64],
+  "neural_top_k": 4,
+  "tie_tolerance": 0.000001,
+  "sample_counts": [256, 1024],
+  "sample_repeats": 3,
+  "confidence_half_width": 0.05,
+  "exact_max_subgroup_order": 10000,
+  "enable_exact_oracle": true,
+  "probe_steps": 256,
+  "probe_repeats": 3,
+  "hand_authored_candidate_ids": [
+    "cand-0000000078c3b00a-000000-r08-000001",
+    "cand-0000000078c3b00a-000001-r08-000001"
+  ],
+  "weights": {
+    "spectral": 0.45,
+    "entropy": 0.10,
+    "short_cycle": 0.15,
+    "arithmetic": 0.10,
+    "uncertainty": 0.10,
+    "probe": 0.10
+  }
+}

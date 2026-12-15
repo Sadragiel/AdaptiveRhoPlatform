@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-worker-assignment.1",
+  "$comment": "Private host bootstrap only. State semantics are authoritatively validated by AdaptiveCampaignSession.Validate in C#, NOT by this envelope shape schema. No AWS authority is conferred.",
+  "type": "object", "additionalProperties": false,
+  "required": ["SchemaVersion", "State", "Token", "Fence", "TaskId", "PlanHash", "ExecutionProfileHash", "DeadlineUnixSeconds", "ProgressIntervalMilliseconds", "MaximumSamples"],
+  "properties": {
+    "SchemaVersion": {"const": "14B.adaptive-worker-assignment.1"},
+    "State": {"type": "object", "required": ["SchemaVersion", "Campaign", "Tasks", "Telemetry"], "properties": {"SchemaVersion": {"const": "14B.adaptive-session.2"}}},
+    "Token": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "minLength": 1, "maxLength": 128},
+    "Fence": {"type": "integer", "minimum": 1, "maximum": 16},
+    "TaskId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:./_-]*$", "minLength": 1, "maxLength": 256},
+    "PlanHash": {"$ref": "#/$defs/hash"}, "ExecutionProfileHash": {"$ref": "#/$defs/hash"},
+    "DeadlineUnixSeconds": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "ProgressIntervalMilliseconds": {"type": "integer", "minimum": 100, "maximum": 60000},
+    "MaximumSamples": {"type": "integer", "minimum": 2, "maximum": 128}
+  },
+  "$defs": {"hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "minLength": 71, "maxLength": 71}}
+}

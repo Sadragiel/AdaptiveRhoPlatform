@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/spectral-label.schema.json",
+  "title": "Reduced spectral candidate label",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evaluator_version", "candidate_id", "context_id", "curve_id", "subgroup_id", "configuration_hash", "split", "family", "r", "cheap_features", "exact_result", "sampled_estimates", "adaptive_stop_reason"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "evaluator_version": { "const": "step07.1" },
+    "candidate_id": { "type": "string" },
+    "context_id": { "type": "string" },
+    "curve_id": { "type": "string" },
+    "subgroup_id": { "type": "string" },
+    "configuration_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "split": { "enum": ["train", "validation", "test"] },
+    "family": { "enum": ["random", "structured"] },
+    "r": { "enum": [8, 16, 32, 64] },
+    "cheap_features": { "type": "object", "required": ["requires_transition_matrix"], "properties": { "requires_transition_matrix": { "const": false } } },
+    "exact_result": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["ok", "refused_feasibility", "numerical_failure"] } } },
+    "sampled_estimates": { "type": "array", "items": { "type": "object", "required": ["status", "fidelity_level", "sample_count"], "properties": { "status": { "enum": ["ok", "partial_failure", "numerical_failure"] }, "fidelity_level": { "type": "integer", "minimum": 0 }, "sample_count": { "type": "integer", "minimum": 1 } } } },
+    "adaptive_stop_reason": { "type": ["string", "null"] }
+  }
+}

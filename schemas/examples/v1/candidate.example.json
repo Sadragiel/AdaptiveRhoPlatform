@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "candidate_id": "candidate-001",
+  "context_id": "ctx-small-001",
+  "curve_id": "curve-w17-001",
+  "subgroup_id": "subgroup-prime-001",
+  "configuration_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "split": "train",
+  "family": "structured",
+  "candidate_seed": "2026090506001",
+  "r": 8,
+  "steps": [
+    { "alpha": "1", "beta": "0", "x": "12", "y": "34" },
+    { "alpha": "0", "beta": "1", "x": "56", "y": "78" },
+    { "alpha": "2", "beta": "1", "x": "11", "y": "22" },
+    { "alpha": "3", "beta": "1", "x": "13", "y": "24" },
+    { "alpha": "4", "beta": "1", "x": "15", "y": "26" },
+    { "alpha": "5", "beta": "1", "x": "17", "y": "28" },
+    { "alpha": "6", "beta": "1", "x": "19", "y": "30" },
+    { "alpha": "7", "beta": "1", "x": "21", "y": "32" }
+  ],
+  "validation_status": "valid"
+}

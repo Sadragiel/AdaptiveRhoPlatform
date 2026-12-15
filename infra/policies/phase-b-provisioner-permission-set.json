@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ManageOnlyDeploymentRoleInlinePolicies",
+      "Effect": "Allow",
+      "Action": ["iam:DeleteRolePolicy", "iam:GetRolePolicy", "iam:ListRolePolicies", "iam:PutRolePolicy"],
+      "Resource": "arn:aws:iam::*:role/AdaptiveRhoPlatformDeploymentRole"
+    }
+  ]
+}

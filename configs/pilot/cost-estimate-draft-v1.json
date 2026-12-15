@@ -1,0 +1,17 @@
+{
+  "schema_version": "pilot-cost-estimate.1",
+  "pilot_reservation_micro_usd": 465090,
+  "maximum_micro_usd": 1000000,
+  "technical_adaptive_reserve_micro_usd": 167000,
+  "combined_new_work_micro_usd": 632090,
+  "existing_ecr_monthly_micro_usd": 1352395,
+  "arithmetic_fits": true,
+  "billing_verified": false,
+  "financial_pass": false,
+  "invoice_ceiling_guaranteed": false,
+  "launch_authorized": false,
+  "source_envelope_sha256": "sha256:REPLACE_BY_RELEASE_BUILDER",
+  "unresolved": [
+    "fresh account/dev budget and monthly-ledger reservation preflight is not a funding PASS"
+  ]
+}

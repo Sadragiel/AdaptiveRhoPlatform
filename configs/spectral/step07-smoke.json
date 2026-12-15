@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "evaluator_version": "step07.1",
+  "experiment_id": "step07-smoke",
+  "root_seed": 2026090507,
+  "input_root": "artifacts/generated/step06-smoke",
+  "output_root": "artifacts/labeled/step07-smoke",
+  "exact_max_subgroup_order": 4096,
+  "sample_counts": [128, 512, 2048],
+  "repeats": 3,
+  "confidence_half_width": 0.01,
+  "top_k": 1,
+  "numerical_tolerance": 1e-10,
+  "tag_function": "sha256_point_mod_r",
+  "tag_mapping": "identity"
+}

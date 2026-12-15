@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "evaluator_version": "step07.1",
+  "experiment_id": "chapter4-local-qualification-20261207",
+  "root_seed": 202612070403,
+  "input_root": "artifacts/research-to-report/20261207-chapter4-local-v1/dataset-qualification",
+  "output_root": "artifacts/research-to-report/20261207-chapter4-local-v1/labels-qualification",
+  "exact_max_subgroup_order": 9000,
+  "sample_counts": [
+    256,
+    1024
+  ],
+  "repeats": 3,
+  "confidence_half_width": 0.1,
+  "top_k": 4,
+  "numerical_tolerance": 1e-10,
+  "tag_function": "sha256_point_mod_r",
+  "tag_mapping": "identity"
+}

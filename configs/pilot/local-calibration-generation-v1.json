@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "generator_version": "pilot-contexts.1",
+  "experiment_id": "pre-pilot-calibration",
+  "root_seed": 202609180044,
+  "context_count": 20,
+  "minimum_field_bits": 11,
+  "maximum_field_bits": 13,
+  "minimum_subgroup_bits": 7,
+  "maximum_subgroup_bits": 13,
+  "context_mode": "mixed",
+  "r_values": [8],
+  "pool_size_per_context_per_r": 4,
+  "families": ["random", "structured"],
+  "reject_inverse_pairs": true,
+  "short_cycle_bound": 0,
+  "output_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/generation"
+}

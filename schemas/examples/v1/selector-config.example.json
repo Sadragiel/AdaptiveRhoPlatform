@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "selector_version": "step09.1",
+  "experiment_id": "step09-example",
+  "root_seed": 2026090609,
+  "candidate_root": "artifacts/generated/example",
+  "model_root": "artifacts/models/example",
+  "output_root": "artifacts/selections/example",
+  "context_indices": [0],
+  "allowed_r": [8, 16, 32, 64],
+  "neural_top_k": 4,
+  "tie_tolerance": 0.000001,
+  "sample_counts": [256, 1024],
+  "sample_repeats": 3,
+  "confidence_half_width": 0.05,
+  "exact_max_subgroup_order": 10000,
+  "enable_exact_oracle": true,
+  "probe_steps": 256,
+  "probe_repeats": 3,
+  "hand_authored_candidate_ids": ["candidate-example"],
+  "weights": { "spectral": 0.45, "entropy": 0.10, "short_cycle": 0.15, "arithmetic": 0.10, "uncertainty": 0.10, "probe": 0.10 }
+}

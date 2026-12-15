@@ -1,0 +1,5 @@
+{
+  "wire_hash": "sha256:357cb0c782b8db5d2b6e2d824da149eb14a3d9e0f3db6be258970a87c187e7d4",
+  "walk_count": 7,
+  "partitions": [[0, 2, 4, 6], [1, 3, 5]]
+}

@@ -1,0 +1,282 @@
+{
+  "curve_cases": [
+    {
+      "a": "1",
+      "add": {
+        "x": "0",
+        "y": "0"
+      },
+      "b": "0",
+      "double_p": null,
+      "full_order": "4",
+      "modulus": "5",
+      "negate_p": {
+        "x": "0",
+        "y": "0"
+      },
+      "p": {
+        "x": "0",
+        "y": "0"
+      },
+      "p_order": "2",
+      "q": null,
+      "scalar_results": [
+        {
+          "point": {
+            "x": "0",
+            "y": "0"
+          },
+          "scalar": "-3"
+        },
+        {
+          "point": {
+            "x": "0",
+            "y": "0"
+          },
+          "scalar": "-1"
+        },
+        {
+          "point": null,
+          "scalar": "0"
+        },
+        {
+          "point": {
+            "x": "0",
+            "y": "0"
+          },
+          "scalar": "1"
+        },
+        {
+          "point": null,
+          "scalar": "2"
+        },
+        {
+          "point": {
+            "x": "0",
+            "y": "0"
+          },
+          "scalar": "3"
+        },
+        {
+          "point": {
+            "x": "0",
+            "y": "0"
+          },
+          "scalar": "19"
+        }
+      ]
+    },
+    {
+      "a": "2",
+      "add": {
+        "x": "10",
+        "y": "6"
+      },
+      "b": "2",
+      "double_p": {
+        "x": "6",
+        "y": "3"
+      },
+      "full_order": "19",
+      "modulus": "17",
+      "negate_p": {
+        "x": "5",
+        "y": "16"
+      },
+      "p": {
+        "x": "5",
+        "y": "1"
+      },
+      "p_order": "19",
+      "q": {
+        "x": "6",
+        "y": "3"
+      },
+      "scalar_results": [
+        {
+          "point": {
+            "x": "10",
+            "y": "11"
+          },
+          "scalar": "-3"
+        },
+        {
+          "point": {
+            "x": "5",
+            "y": "16"
+          },
+          "scalar": "-1"
+        },
+        {
+          "point": null,
+          "scalar": "0"
+        },
+        {
+          "point": {
+            "x": "5",
+            "y": "1"
+          },
+          "scalar": "1"
+        },
+        {
+          "point": {
+            "x": "6",
+            "y": "3"
+          },
+          "scalar": "2"
+        },
+        {
+          "point": {
+            "x": "10",
+            "y": "6"
+          },
+          "scalar": "3"
+        },
+        {
+          "point": null,
+          "scalar": "19"
+        }
+      ]
+    },
+    {
+      "a": "2",
+      "add": {
+        "x": "44",
+        "y": "58"
+      },
+      "b": "3",
+      "double_p": {
+        "x": "30",
+        "y": "55"
+      },
+      "full_order": "96",
+      "modulus": "101",
+      "negate_p": {
+        "x": "3",
+        "y": "95"
+      },
+      "p": {
+        "x": "3",
+        "y": "6"
+      },
+      "p_order": "12",
+      "q": {
+        "x": "30",
+        "y": "55"
+      },
+      "scalar_results": [
+        {
+          "point": {
+            "x": "44",
+            "y": "43"
+          },
+          "scalar": "-3"
+        },
+        {
+          "point": {
+            "x": "3",
+            "y": "95"
+          },
+          "scalar": "-1"
+        },
+        {
+          "point": null,
+          "scalar": "0"
+        },
+        {
+          "point": {
+            "x": "3",
+            "y": "6"
+          },
+          "scalar": "1"
+        },
+        {
+          "point": {
+            "x": "30",
+            "y": "55"
+          },
+          "scalar": "2"
+        },
+        {
+          "point": {
+            "x": "44",
+            "y": "58"
+          },
+          "scalar": "3"
+        },
+        {
+          "point": {
+            "x": "76",
+            "y": "36"
+          },
+          "scalar": "19"
+        }
+      ]
+    }
+  ],
+  "field_cases": [
+    {
+      "a": "3",
+      "add": "1",
+      "b": "3",
+      "exponent": "11",
+      "inverse_a": "2",
+      "modulus": "5",
+      "multiply": "4",
+      "negate_a": "2",
+      "pow_a": "2",
+      "raw_a": "-7",
+      "raw_b": "13",
+      "square_a": "4",
+      "subtract": "0"
+    },
+    {
+      "a": "16",
+      "add": "12",
+      "b": "13",
+      "exponent": "19",
+      "inverse_a": "16",
+      "modulus": "17",
+      "multiply": "4",
+      "negate_a": "1",
+      "pow_a": "16",
+      "raw_a": "16",
+      "raw_b": "-4",
+      "square_a": "1",
+      "subtract": "3"
+    },
+    {
+      "a": "37",
+      "add": "24",
+      "b": "88",
+      "exponent": "123",
+      "inverse_a": "71",
+      "modulus": "101",
+      "multiply": "24",
+      "negate_a": "64",
+      "pow_a": "92",
+      "raw_a": "37",
+      "raw_b": "88",
+      "square_a": "56",
+      "subtract": "50"
+    },
+    {
+      "a": "50618",
+      "add": "38887",
+      "b": "53806",
+      "exponent": "65535",
+      "inverse_a": "65414",
+      "modulus": "65537",
+      "multiply": "30999",
+      "negate_a": "14919",
+      "pow_a": "65414",
+      "raw_a": "123456789",
+      "raw_b": "-987654321",
+      "square_a": "12909",
+      "subtract": "62349"
+    }
+  ],
+  "generator": "SageMath",
+  "generator_version": "10.9",
+  "schema_version": "1.0.0"
+}

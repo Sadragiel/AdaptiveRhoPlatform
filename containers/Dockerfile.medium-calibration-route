@@ -1,0 +1,10 @@
+ARG LEGACY_RUNTIME
+ARG CALIBRATION_RUNTIME
+FROM ${LEGACY_RUNTIME} AS legacy
+FROM ${CALIBRATION_RUNTIME}
+
+COPY --from=legacy /app/worker /app/worker
+COPY --chown=65532:65532 worker.cjs runtime.json /app/
+USER 65532:65532
+ENTRYPOINT ["node", "/app/worker.cjs"]
+CMD ["--partition"]

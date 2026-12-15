@@ -1,0 +1,78 @@
+name: adaptive-rho-local
+services:
+  control-server:
+    image: adaptive-rho-control:step12
+    build:
+      context: ..
+      dockerfile: containers/Dockerfile.dotnet
+    command: ["dotnet", "/app/control/AdaptiveRho.ControlServer.dll"]
+    environment:
+      ADAPTIVE_RHO_ARTIFACT_ROOT: /workspace/artifacts/local
+    volumes:
+      - ../artifacts:/workspace/artifacts
+    ports:
+      - "127.0.0.1:5080:8080"
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "dotnet", "/app/worker/AdaptiveRho.Worker.dll", "--health-url", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  worker:
+    image: adaptive-rho-worker:step12
+    build:
+      context: ..
+      dockerfile: containers/Dockerfile.dotnet
+    command: ["dotnet", "/app/worker/AdaptiveRho.Worker.dll", "--health"]
+    volumes:
+      - ../artifacts:/workspace/artifacts
+      - ../configs:/workspace/configs:ro
+    mem_limit: 1g
+    cpus: 2.0
+    profiles: ["tools"]
+  generator:
+    image: adaptive-rho-generator:step12
+    build:
+      context: ..
+      dockerfile: containers/Dockerfile.dotnet
+    command: ["dotnet", "/app/cli/AdaptiveRho.Cli.dll"]
+    volumes:
+      - ../artifacts:/workspace/artifacts
+      - ../configs:/workspace/configs:ro
+    mem_limit: 1g
+    cpus: 2.0
+    profiles: ["tools"]
+  spectral:
+    image: adaptive-rho-spectral:step12
+    build:
+      context: ..
+      dockerfile: containers/Dockerfile.python
+    volumes:
+      - ../artifacts:/workspace/artifacts
+      - ../configs:/workspace/configs:ro
+    mem_limit: 2g
+    cpus: 2.0
+    profiles: ["tools"]
+  model:
+    image: adaptive-rho-model:step12
+    build:
+      context: ..
+      dockerfile: containers/Dockerfile.python
+    volumes:
+      - ../artifacts:/workspace/artifacts
+      - ../configs:/workspace/configs:ro
+    mem_limit: 4g
+    cpus: 4.0
+    profiles: ["tools"]
+  reducer:
+    image: adaptive-rho-reducer:step12
+    build:
+      context: ..
+      dockerfile: containers/Dockerfile.python
+    volumes:
+      - ../artifacts:/workspace/artifacts
+      - ../configs:/workspace/configs:ro
+    mem_limit: 1g
+    cpus: 1.0
+    profiles: ["tools"]

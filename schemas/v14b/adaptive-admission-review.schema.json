@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v14b/adaptive-admission-review.schema.json",
+  "title": "Pinned adaptive admission review; structural validation is not approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "preparationHash", "bindingHash", "budgetPlanHash", "financialEvidenceHash", "month", "observedAt", "expiresAt", "observedAccountCostMicroUsd", "parentReservedMicroUsd", "maximumAdditionalMicroUsd"],
+  "properties": {
+    "schemaVersion": {"const": "14B.adaptive-admission-review.1"},
+    "preparationHash": {"$ref": "#/$defs/hash"},
+    "bindingHash": {"$ref": "#/$defs/hash"},
+    "budgetPlanHash": {"$ref": "#/$defs/hash"},
+    "financialEvidenceHash": {"$ref": "#/$defs/hash"},
+    "month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$", "minLength": 7, "maxLength": 7},
+    "observedAt": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "expiresAt": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "observedAccountCostMicroUsd": {"type": "integer", "minimum": 0, "maximum": 20000000},
+    "parentReservedMicroUsd": {"$ref": "#/$defs/reserve"},
+    "maximumAdditionalMicroUsd": {"$ref": "#/$defs/reserve"}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "minLength": 71, "maxLength": 71},
+    "reserve": {"type": "integer", "minimum": 1, "maximum": 1000000}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "trainer_version": "step08.1",
+  "experiment_id": "pre-pilot-calibration",
+  "root_seed": 202609180044,
+  "candidate_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/generation",
+  "label_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/labels",
+  "output_root": "artifacts/pre-pilot/20260918-calibration-bounded-q/model",
+  "hidden_size": 16,
+  "epochs": 2,
+  "patience": 2,
+  "learning_rate": 0.002,
+  "weight_decay": 0.0001,
+  "ranking_weight": 0.15,
+  "ranking_temperature": 0.05,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "top_k": 2,
+  "onnx_tolerance": 0.00001
+}

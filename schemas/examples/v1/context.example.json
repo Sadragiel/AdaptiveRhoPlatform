@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "context_id": "ctx-small-001",
+  "curve_id": "curve-w17-001",
+  "subgroup_id": "subgroup-prime-001",
+  "field_bits": 17,
+  "experimental_regime": "correctness",
+  "root_seed": "20260905",
+  "context_seed": "11223344",
+  "split": "train",
+  "model_mode": "weierstrass",
+  "modulus": "65537",
+  "a": "2",
+  "b": "3",
+  "full_curve_order": "65538",
+  "subgroup_order": "10923",
+  "cofactor": "6",
+  "generator": { "x": "12", "y": "34" },
+  "target": { "x": "56", "y": "78" },
+  "validation_scalar": "42"
+}

@@ -1,0 +1,10 @@
+ARG QUALIFIED_PYTHON_RUNTIME
+FROM ${QUALIFIED_PYTHON_RUNTIME}
+
+COPY --chown=65532:65532 python/adaptive_rho/pilot/medium_validation.py /app/python/adaptive_rho/pilot/medium_validation.py
+COPY --chown=65532:65532 scripts/run_medium_calibration.py scripts/qualify_medium_calibration.py scripts/chapter4_local_workload.py scripts/chapter4_walk_detectors.py scripts/chapter4_full_transition.py scripts/chapter4_exact_labels.py /app/calibration/
+COPY --chown=65532:65532 medium.json /app/calibration/medium.json
+ENV PYTHONPATH=/app/python PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+USER 65532:65532
+ENTRYPOINT ["python", "/app/calibration/run_medium_calibration.py", "/app/calibration/medium.json"]
+CMD ["--help"]

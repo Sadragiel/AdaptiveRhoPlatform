@@ -1,0 +1,38 @@
+{
+  "schema_version": "pilot-profile.1",
+  "data_role": "calibration",
+  "root_seed": 202609180044,
+  "context_count": 20,
+  "minimum_field_bits": 11,
+  "maximum_field_bits": 13,
+  "minimum_subgroup_bits": 7,
+  "maximum_subgroup_bits": 13,
+  "r_values": [
+    8
+  ],
+  "pool_size_per_context_per_r": 4,
+  "train_seeds": [
+    17,
+    29,
+    43
+  ],
+  "epochs": 2,
+  "solver_seeds": [
+    7619
+  ],
+  "methods": [
+    "random_static",
+    "spectral_static",
+    "neural_static",
+    "refined_static",
+    "refined_adaptive"
+  ],
+  "unit_deadline_seconds": 120,
+  "maximum_task_starts": 96,
+  "maximum_concurrent_workers": 2,
+  "maximum_artifact_bytes": 134217728,
+  "arithmetic_max_bits": 255,
+  "negation_canonicalization": false,
+  "non_backtracking": false,
+  "floyd_enabled": false
+}

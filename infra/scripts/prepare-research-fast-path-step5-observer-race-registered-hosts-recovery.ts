@@ -1,0 +1,50 @@
+/** Immutable recovery proposal for the observer-race registered-hosts rollback. */
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {join,resolve} from 'node:path';
+import {renewRegisteredHostArtifactReadPolicy} from '../lib/research-fast-path-registered-host-artifact-read.js';
+
+assert.equal(process.argv.length,2);
+const root=resolve(__dirname,'../..'),account=process.env.RESEARCH_FAST_PATH_ACCOUNT??'';assert.match(account,/^[0-9]{12}$/);
+const region='us-east-1',profile='adaptive-rho-deploy',base=join(root,'artifacts/research-fast-path/20261009-simplified-path');
+const run=join(base,'step5-observer-race-six-stage-execution-20261105'),stage=join(run,'registered-hosts');
+const out=join(base,'step5-observer-race-registered-hosts-rollback-recovery-proposal-20261105');
+const evidenceDir=join(base,'step5-observer-race-registered-hosts-rollback-diagnostic-20261105');
+const sha=(value:Buffer|string)=>'sha256:'+createHash('sha256').update(value).digest('hex');
+const hash=(value:unknown)=>sha(JSON.stringify(value));
+const parse=(path:string)=>JSON.parse(readFileSync(path,'utf8').replaceAll('<ACCOUNT_ID>',account));
+const receipt=(path:string)=>sha(readFileSync(path));
+const redact=(value:unknown)=>JSON.stringify(value,null,2).replaceAll(account,'<ACCOUNT_ID>')+'\n';
+const cli=(args:string[])=>{const raw=execFileSync('aws',[...args,'--profile',profile,'--region',region,'--output','json','--no-cli-pager'],{encoding:'utf8',windowsHide:true,timeout:120000,maxBuffer:64e6,stdio:['ignore','pipe','pipe'],env:{...process.env,AWS_MAX_ATTEMPTS:'1'}}).trim();return raw?JSON.parse(raw):{};};
+const template=(changeSet?:string)=>{const raw=cli(['cloudformation','get-template','--stack-name','AdaptiveRhoPlatform-dev-ExecutionPlane','--template-stage','Original',...(changeSet?['--change-set-name',changeSet]:[])]).TemplateBody;return typeof raw==='string'?JSON.parse(raw):raw;};
+
+const stack=cli(['cloudformation','describe-stacks','--stack-name','AdaptiveRhoPlatform-dev-ExecutionPlane']).Stacks[0];
+assert.equal(stack.StackStatus,'UPDATE_ROLLBACK_COMPLETE');
+const failedName='research-fast-path-step5-registered-hosts-aa7db7c327e0c7d5';
+const events=cli(['cloudformation','describe-stack-events','--stack-name','AdaptiveRhoPlatform-dev-ExecutionPlane']).StackEvents
+  .filter((event:any)=>event.ClientRequestToken===failedName&&['UPDATE_FAILED','UPDATE_ROLLBACK_IN_PROGRESS','UPDATE_ROLLBACK_COMPLETE'].includes(event.ResourceStatus));
+const dispatcherFailure=events.find((event:any)=>event.LogicalResourceId==='ScientificV2DispatcherFunction'&&event.ResourceStatus==='UPDATE_FAILED');
+assert(dispatcherFailure?.ResourceStatusReason?.includes('s3:GetObjectVersion'));
+assert(dispatcherFailure.ResourceStatusReason.includes('84ba03e8afbd0244f32a2505e84773c59017816ac3bcc94ab7600302c1aad59d.zip'));
+const live=template(),projection=parse(join(stage,'projection.json'));
+assert.equal(hash(live),'sha256:f307ab03d0fbde4d9fafb14af6dc246bbab78b70546779e287c0715917774393');
+assert.equal(hash(projection),'sha256:aa7db7c327e0c7d517ab1ba9dbf0e5c5fef2793eed7740bf0a1022e0a6e64fae');
+const functions=Object.fromEntries(['controller','observer','dispatcher'].map(kind=>{const read=cli(['lambda','get-function','--function-name',`adaptive-rho-dev-scientific-${kind}`]);return[kind,{configuration:read.Configuration,code:read.Code}];}));
+const zip=parse(join(base,'step5-observer-race-zip-publication-20261105/completion.json'));
+const policyArn=`arn:aws:iam::${account}:policy/AdaptiveRhoAdaptiveUpstreamArtifactRead`,metadata=cli(['iam','get-policy','--policy-arn',policyArn]).Policy;
+const before=cli(['iam','get-policy-version','--policy-arn',policyArn,'--version-id',metadata.DefaultVersionId]).PolicyVersion.Document;
+const iam=renewRegisteredHostArtifactReadPolicy(before,zip.receipts);
+const diagnostic={schemaVersion:'research-fast-path.observer-race-registered-hosts-diagnostic.1',observedAt:new Date().toISOString(),stackStatus:stack.StackStatus,rollbackWriteRequired:false,failedChangeSetName:failedName,failedResources:events.filter((event:any)=>event.ResourceStatus==='UPDATE_FAILED').map((event:any)=>({logicalResourceId:event.LogicalResourceId,resourceType:event.ResourceType,status:event.ResourceStatus,reason:event.ResourceStatusReason})),exactCause:'CloudFormation execution role lacked s3:GetObjectVersion for the three newly published version-pinned upstream ZIP artifacts; dispatcher failed and controller/observer updates were cancelled.',liveTemplateHash:hash(live),targetTemplateHash:hash(projection),policyArn,policyDefaultVersionId:metadata.DefaultVersionId,policyBeforeHash:iam.beforeHash,policyAfterHash:iam.afterHash,zipReceipts:zip.receipts,functions};
+const diagnosticBytes=Buffer.from(redact(diagnostic)),diagnosticHash=sha(diagnosticBytes);mkdirSync(evidenceDir);
+writeFileSync(join(evidenceDir,diagnosticHash.slice(7)+'.json'),diagnosticBytes,{flag:'wx'});
+const sourceFiles=['infra/lib/research-fast-path-registered-host-artifact-read.ts','infra/test/research-fast-path-registered-host-artifact-read.test.ts','infra/scripts/prepare-research-fast-path-step5-observer-race-registered-hosts-recovery.ts','infra/scripts/run-research-fast-path-step5-deployment-stage.ts'];
+const inventory={schemaVersion:'research-fast-path.source-inventory.1',files:Object.fromEntries(sourceFiles.map(path=>[path,sha(readFileSync(join(root,path)))]))};const inventoryBytes=Buffer.from(JSON.stringify(inventory,null,2)+'\n');
+const completed={originalPacketSha256:receipt(join(base,'step5-observer-race-recovery-proposal-20261105-attempt2/packet.json')),iamCompletionSha256:receipt(join(base,'step5-observer-race-iam-execution-20261105/completion.json')),materializationCompletionSha256:receipt(join(base,'step5-observer-race-materialization-20261105/completion.json')),zipPublicationCompletionSha256:receipt(join(base,'step5-observer-race-zip-publication-20261105/completion.json')),validatorCompletionSha256:receipt(join(run,'validator/completion.json')),finalizerCompletionSha256:receipt(join(run,'finalizer/completion.json')),companionCompletionSha256:receipt(join(run,'companion/completion.json')),registeredTemplatePublicationSha256:receipt(join(stage,'publish-readback.json')),registeredCreateAckSha256:receipt(join(stage,'create-ack.json')),registeredReviewSha256:receipt(join(stage,'review.json')),registeredExecuteAckSha256:receipt(join(stage,'execute-ack.json'))};
+assert.equal(completed.originalPacketSha256,'sha256:a6981b87ca3b5be57d4f9039c5593d800b9ae7b893df28ef206e27bb4897caf3');
+const approvalId='RESEARCH-FAST-PATH-OBSERVER-RACE-REGISTERED-HOSTS-ARTIFACT-READ-RECOVERY-AND-CONTINUE-20261105';
+const packet={schemaVersion:'research-fast-path.observer-race-registered-hosts-recovery.1',status:'PROPOSED_NOT_AUTHORIZED',approvalId,campaignId:'v2-adaptive-e2e-20261105160000',sourceInventorySha256:sha(inventoryBytes),diagnosticEvidenceSha256:diagnosticHash,liveRollbackBaselineSha256:hash(live),targetTemplateSha256:hash(projection),failedChangeSetName:failedName,recoveryChangeSetName:'research-fast-path-step5-registered-hosts-recovery-aa7db7c327e0c7d5',executionRoleArtifactReadPolicy:{policyArn,observedDefaultVersionId:metadata.DefaultVersionId,beforeHash:iam.beforeHash,afterHash:iam.afterHash,afterCompactLength:iam.compactLength,replacedSids:iam.replacedSids,manualPrerequisite:true,agentIamWritesAuthorized:0},completedNoWriteAdoptions:completed,continuation:{registeredHosts:{conditionalTemplatePutObject:0,CreateChangeSet:1,ExecuteChangeSet:1},remainingWorkflows:{conditionalTemplatePutObject:1,CreateChangeSet:1,ExecuteChangeSet:1},parent:{conditionalTemplatePutObject:1,CreateChangeSet:1,ExecuteChangeSet:1},routingInsert:1,operatorMutations:4,parentWorkflowStarts:1,combinedReservationMicroUsd:999440,adaptiveChildMicroUsd:167000,maxSimultaneousWorkers:2},prohibited:['repeat completed IAM/settings/launch-plan/ZIP/validator/finalizer/companion writes','repeat registered-hosts template publication','reuse, recreate, execute or delete failed change set','automatic retry or redrive','additional campaign or parent start','manual Lambda invocation'],executionAuthorized:false};
+const packetBytes=Buffer.from(JSON.stringify(packet,null,2)+'\n'),manifest={schemaVersion:'research-fast-path.observer-race-registered-hosts-recovery-manifest.1',approvalId,packetSha256:sha(packetBytes),sourceInventorySha256:sha(inventoryBytes),diagnosticEvidenceSha256:diagnosticHash,iamBeforeHash:iam.beforeHash,iamAfterHash:iam.afterHash,remainingAwsWrites:{iam:0,conditionalS3PutObject:2,cloudFormation:8,routing:1,operatorMutations:4},parentWorkflowStarts:1,preparedAt:new Date().toISOString(),executed:false},manifestBytes=Buffer.from(JSON.stringify(manifest,null,2)+'\n');
+mkdirSync(out);for(const [name,bytes] of [['source-inventory.json',inventoryBytes],['packet.json',packetBytes],['manifest.json',manifestBytes],['iam-before.redacted.json',Buffer.from(redact(iam.before))],['iam-after.redacted.json',Buffer.from(redact(iam.after))]] as const)writeFileSync(join(out,name),bytes,{flag:'wx'});
+console.log(JSON.stringify({status:'PASS_PROPOSAL',directory:out,approvalId,diagnosticEvidenceSha256:diagnosticHash,iamBeforeHash:iam.beforeHash,iamAfterHash:iam.afterHash,iamAfterCompactLength:iam.compactLength,sourceInventorySha256:sha(inventoryBytes),manifestSha256:sha(manifestBytes),packetSha256:sha(packetBytes),awsWrites:0},null,2));

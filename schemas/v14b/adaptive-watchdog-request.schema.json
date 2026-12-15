@@ -1,0 +1,6 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"urn:adaptive-rho:14B.adaptive-watchdog-request.1",
+ "type":"object","additionalProperties":false,"required":["schemaVersion"],
+ "properties":{"schemaVersion":{"const":"14B.adaptive-watchdog-request.1"}}
+}

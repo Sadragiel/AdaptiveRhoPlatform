@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.local/schemas/v1/cloud-runtime-config.schema.json",
+  "title": "AWS execution-plane runtime configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "environment", "region", "stack_name", "api_url", "artifact_bucket", "control_table", "distinguished_point_table", "workflow_arn", "smoke_workflow_arn", "control_client_role_arn", "queues", "task_role_arns"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "environment": { "enum": ["dev", "staging"] },
+    "region": { "const": "us-east-1" },
+    "stack_name": { "type": "string", "minLength": 1 },
+    "api_url": { "type": "string", "pattern": "^https://" },
+    "artifact_bucket": { "type": "string", "minLength": 3 },
+    "control_table": { "type": "string", "minLength": 1 },
+    "distinguished_point_table": { "type": "string", "minLength": 1 },
+    "workflow_arn": { "type": "string", "minLength": 1 },
+    "smoke_workflow_arn": { "type": "string", "minLength": 1 },
+    "control_client_role_arn": { "type": "string", "minLength": 1 },
+    "queues": { "$ref": "#/$defs/taskMap" },
+    "task_role_arns": { "$ref": "#/$defs/taskMap" }
+  },
+  "$defs": {
+    "taskMap": {
+      "type": "object", "additionalProperties": false,
+      "required": ["generation", "evaluation", "selection", "execution", "reduction"],
+      "properties": {
+        "generation": { "type": "string", "minLength": 1 }, "evaluation": { "type": "string", "minLength": 1 },
+        "selection": { "type": "string", "minLength": 1 }, "execution": { "type": "string", "minLength": 1 },
+        "reduction": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

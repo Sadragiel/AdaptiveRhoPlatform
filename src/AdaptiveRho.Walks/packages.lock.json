@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "adaptiverho.curves": {
+        "type": "Project",
+        "dependencies": {
+          "AdaptiveRho.Domain": "[1.0.0, )",
+          "AdaptiveRho.FieldArithmetic": "[1.0.0, )"
+        }
+      },
+      "adaptiverho.domain": {
+        "type": "Project"
+      },
+      "adaptiverho.fieldarithmetic": {
+        "type": "Project"
+      }
+    }
+  }
+}

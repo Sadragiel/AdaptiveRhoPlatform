@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "pilot-cost-envelope.1",
+  "region": "us-east-1",
+  "maximumMicroUsd": 1000000,
+  "technicalAdaptiveReserveMicroUsd": 167000,
+  "compute": {"maximumTaskStarts": 8, "taskDeadlineSeconds": 120, "watchdogLagSeconds": 60, "stopGraceSeconds": 30, "vcpu": 1, "memoryGiB": 2},
+  "quantities": {
+    "lambdaInvocations": 700, "lambdaBillableSeconds": 30, "lambdaMemoryMiB": 256,
+    "stateTransitions": 4000, "dynamoReadUnits": 30000, "dynamoWriteUnits": 10000,
+    "s3Gets": 10000, "s3Puts": 2500, "kmsRequests": 2500,
+    "logIngestBytes": 20000000, "networkBytes": 100000000,
+    "s3StorageBytesMonth": 100000000, "dynamoStorageBytesMonth": 20000000,
+    "pitrBytesMonth": 20000000, "logsStorageBytesMonth": 20000000,
+    "ecrExistingStorageBytesMonth": 13523941865, "ecrIncrementalStorageBytesMonth": 1800000000
+  },
+  "rates": {
+    "cpuMicroUsdPerSecond": 12, "memoryMicroUsdPerGiBSecond": 2, "ipv4MicroUsdPerSecond": 2,
+    "lambdaMicroUsdPerGiBSecond": 17, "lambdaMicroUsdPerRequest": 1, "transitionMicroUsd": 25,
+    "dynamoReadNanoUsd": 125, "dynamoWriteNanoUsd": 625, "s3GetNanoUsd": 400,
+    "s3PutNanoUsd": 5000, "kmsNanoUsd": 3000, "logsIngestNanoUsdPerGB": 500000000,
+    "networkNanoUsdPerGB": 90000000, "s3StorageNanoUsdPerGBMonth": 23000000,
+    "dynamoStorageNanoUsdPerGBMonth": 250000000, "pitrNanoUsdPerGBMonth": 200000000,
+    "logsStorageNanoUsdPerGBMonth": 30000000, "ecrStorageNanoUsdPerGBMonth": 100000000
+  },
+  "runtimeQuantityCapsEnforced": true,
+  "freshFinancialPreflightPassed": false,
+  "ecrStorageResolved": true,
+  "launchAuthorized": false
+}

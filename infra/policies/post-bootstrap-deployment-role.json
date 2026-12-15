@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AssumeOnlyRequiredCdkRoles",
+      "Effect": "Allow",
+      "Action": ["sts:AssumeRole", "sts:TagSession"],
+      "Resource": [
+        "arn:aws:iam::*:role/cdk-hnb659fds-deploy-role-*-us-east-1",
+        "arn:aws:iam::*:role/cdk-hnb659fds-file-publishing-role-*-us-east-1",
+        "arn:aws:iam::*:role/cdk-hnb659fds-lookup-role-*-us-east-1"
+      ]
+    },
+    {
+      "Sid": "ReadBootstrapVersion",
+      "Effect": "Allow",
+      "Action": ["ssm:GetParameter", "ssm:GetParameters"],
+      "Resource": "arn:aws:ssm:us-east-1:*:parameter/cdk-bootstrap/hnb659fds/version"
+    },
+    {
+      "Sid": "InspectOnlyProjectStacks",
+      "Effect": "Allow",
+      "Action": ["cloudformation:DescribeStackEvents", "cloudformation:DescribeStackResources", "cloudformation:DescribeStacks", "cloudformation:GetTemplate", "cloudformation:ListStackResources"],
+      "Resource": [
+        "arn:aws:cloudformation:us-east-1:*:stack/CDKToolkit/*",
+        "arn:aws:cloudformation:us-east-1:*:stack/AdaptiveRhoPlatform-dev-ControlPlane/*"
+      ]
+    }
+  ]
+}

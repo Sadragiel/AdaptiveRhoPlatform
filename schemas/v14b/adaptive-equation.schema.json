@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.adaptive-equation.1",
+  "title": "adaptive-equation — shape only; trusted provenance and reducer validation required",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "inputHash",
+    "resultHash",
+    "contextId",
+    "datasetSplit",
+    "regime",
+    "equationVerified",
+    "discreteLog"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "14B.adaptive-equation.1"
+    },
+    "inputHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "resultHash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "minLength": 71,
+      "maxLength": 71
+    },
+    "contextId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "datasetSplit": {
+      "enum": [
+        "train",
+        "validation",
+        "test"
+      ]
+    },
+    "regime": {
+      "const": "bounded-weierstrass-pq4096"
+    },
+    "equationVerified": {
+      "type": "boolean"
+    },
+    "discreteLog": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,3})$",
+          "maxLength": 4
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "equationVerified": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "discreteLog": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "discreteLog": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

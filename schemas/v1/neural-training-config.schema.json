@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/neural-training-config.schema.json",
+  "title": "Unified neural candidate scorer training configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "trainer_version", "experiment_id", "root_seed", "candidate_root", "label_root", "output_root", "hidden_size", "epochs", "patience", "learning_rate", "weight_decay", "ranking_weight", "ranking_temperature", "seeds", "top_k", "onnx_tolerance"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "trainer_version": { "const": "step08.1" },
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "root_seed": { "type": "integer", "minimum": 0 },
+    "candidate_root": { "type": "string", "pattern": "^artifacts/" },
+    "label_root": { "type": "string", "pattern": "^artifacts/" },
+    "output_root": { "type": "string", "pattern": "^artifacts/" },
+    "hidden_size": { "type": "integer", "minimum": 8 },
+    "epochs": { "type": "integer", "minimum": 2 },
+    "patience": { "type": "integer", "minimum": 1 },
+    "learning_rate": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+    "weight_decay": { "type": "number", "minimum": 0 },
+    "ranking_weight": { "type": "number", "minimum": 0 },
+    "ranking_temperature": { "type": "number", "exclusiveMinimum": 0 },
+    "seeds": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "type": "integer", "minimum": 0 } },
+    "top_k": { "type": "integer", "minimum": 1 },
+    "onnx_tolerance": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 0.01 }
+  }
+}

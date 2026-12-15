@@ -1,0 +1,23 @@
+{
+  "SchemaVersion": "14B.telemetry-round.1",
+  "ObservedAtUnixMilliseconds": 1000000,
+  "EstimatedCostUsd": 0.0001,
+  "Reports": [
+    {
+      "TaskId": "local-task/first",
+      "GeneratedAtUnixMilliseconds": 999999,
+      "Progress": {
+        "PlanHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "Token": "first", "Fence": 1, "Partition": 0, "LogicalPartitions": 2,
+        "Telemetry": {
+          "Sequence": 0, "ExperimentId": "local-adaptive", "ConfigurationHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "ElapsedSeconds": 1.25, "Steps": 800, "SubmittedPoints": 100,
+          "QueueDepth": 2, "QueueCapacity": 100, "LeaseRetries": 0, "Failures": 0,
+          "InformativeCollisions": 0, "UninformativeCollisions": 0,
+          "MemoryBytes": 1048576, "StoreSubmissions": 20, "StoreLatencyMilliseconds": 200, "Final": false
+        }
+      }
+    }
+  ],
+  "ProposedConfigurationHash": null
+}

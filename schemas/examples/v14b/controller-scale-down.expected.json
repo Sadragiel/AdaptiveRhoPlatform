@@ -1,0 +1,21 @@
+{
+  "decision": {
+    "Sequence": 3,
+    "Mode": 2,
+    "SourceEpochId": "epoch-0",
+    "TargetEpochId": "epoch-5c4e3327de0c8430",
+    "SourceConfigurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "TargetConfigurationHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "SourceExecutionProfileHash": "sha256:eac8e50757d3c7caf44b8c855518e841cdf6d1accd3f9ca0d6eb1c0942454454",
+    "TargetExecutionProfileHash": "sha256:99b9bd8817a1e0238cdbbc53e7e66524f7daddd86ef734cff365b90207a66939",
+    "RequiresNewEpoch": true,
+    "StopRequested": false,
+    "Commands": [
+      {"Kind": 4, "Value": "1", "ReasonCode": "budget_scale_down"},
+      {"Kind": 5, "Value": "1", "ReasonCode": "budget_scale_down"}
+    ],
+    "ReasonCode": "budget_scale_down"
+  },
+  "decision_hash": "sha256:143d3c9ddb78f5b3db0df8cc734ba612b551dc3eaebf3568552d52825f06bf9c",
+  "target_wire_hash": "sha256:67517664661db848a9ee70db0aeb3010326b39babfc34063fcf0ce295516b886"
+}

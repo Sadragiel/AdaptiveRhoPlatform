@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adaptive-rho:14B.telemetry-round.1",
+  "title": "Host-authenticated adaptive observation round (not task-launch authority)",
+  "type": "object", "additionalProperties": false,
+  "required": ["SchemaVersion", "ObservedAtUnixMilliseconds", "EstimatedCostUsd", "Reports"],
+  "properties": {
+    "SchemaVersion": {"const": "14B.telemetry-round.1"},
+    "ObservedAtUnixMilliseconds": {"$ref": "#/$defs/time"},
+    "EstimatedCostUsd": {"type": "number", "minimum": 0},
+    "ProposedConfigurationHash": {"anyOf": [{"$ref": "#/$defs/hash"}, {"type": "null"}]},
+    "Reports": {"type": "array", "maxItems": 2, "items": {"$ref": "#/$defs/report"}}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "minLength": 71, "maxLength": 71},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "minLength": 1, "maxLength": 128},
+    "safe": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "time": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "counter": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+    "report": {
+      "type": "object", "additionalProperties": false,
+      "required": ["TaskId", "GeneratedAtUnixMilliseconds", "Progress"],
+      "properties": {
+        "TaskId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9:./_-]*$", "minLength": 1, "maxLength": 256},
+        "GeneratedAtUnixMilliseconds": {"$ref": "#/$defs/time"},
+        "Progress": {
+          "type": "object", "additionalProperties": false,
+          "required": ["PlanHash", "Token", "Fence", "Partition", "LogicalPartitions", "Telemetry"],
+          "properties": {
+            "PlanHash": {"$ref": "#/$defs/hash"}, "Token": {"$ref": "#/$defs/id"},
+            "Fence": {"type": "integer", "minimum": 1, "maximum": 16},
+            "Partition": {"type": "integer", "minimum": 0, "maximum": 1},
+            "LogicalPartitions": {"type": "integer", "minimum": 1, "maximum": 2},
+            "Telemetry": {"$ref": "#/$defs/telemetry"}
+          }
+        }
+      }
+    },
+    "telemetry": {
+      "type": "object", "additionalProperties": false,
+      "required": ["Sequence", "ExperimentId", "ConfigurationHash", "ElapsedSeconds", "Steps", "SubmittedPoints", "QueueDepth", "QueueCapacity", "LeaseRetries", "Failures", "InformativeCollisions", "UninformativeCollisions", "MemoryBytes", "StoreSubmissions", "StoreLatencyMilliseconds", "Final"],
+      "properties": {
+        "Sequence": {"type": "integer", "minimum": 0, "maximum": 127},
+        "ExperimentId": {"$ref": "#/$defs/id"}, "ConfigurationHash": {"$ref": "#/$defs/hash"},
+        "ElapsedSeconds": {"type": "number", "exclusiveMinimum": 0},
+        "Steps": {"$ref": "#/$defs/safe"}, "SubmittedPoints": {"$ref": "#/$defs/counter"},
+        "QueueDepth": {"$ref": "#/$defs/counter"},
+        "QueueCapacity": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+        "LeaseRetries": {"$ref": "#/$defs/counter"}, "Failures": {"$ref": "#/$defs/counter"},
+        "InformativeCollisions": {"$ref": "#/$defs/counter"}, "UninformativeCollisions": {"$ref": "#/$defs/counter"},
+        "MemoryBytes": {"$ref": "#/$defs/safe"}, "StoreSubmissions": {"$ref": "#/$defs/safe"},
+        "StoreLatencyMilliseconds": {"type": "number", "minimum": 0}, "Final": {"type": "boolean"}
+      }
+    }
+  }
+}

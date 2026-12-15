@@ -1,0 +1,26 @@
+# Local-only package. Official Python RIC is reused from the pinned existing image.
+FROM adaptive-rho-validator:repair-74484543a86f468d9a9264ac4884a266@sha256:e5ad6b79d49fdd18a3a8048dbfb505d3ccc764b39c2dcbdb201c7410f73c4844 AS python
+USER 0:0
+# Copy stdlib without the scientific/ML environment. No dependency downloads.
+RUN mkdir -p /minimal/lib && tar -C /usr/local/lib --exclude=python3.12/site-packages --exclude=python3.12/ensurepip -cf - python3.12 | tar -C /minimal/lib -xf -
+FROM node:22-bookworm-slim@sha256:83f487e0a63425e5b4d146fb5e5be574bcbe1b7b843d3ebafdd95eaf7767a7e5 AS node
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-bookworm-slim@sha256:9a464e9a7e8c6144631020975f703c89034fe386417cb740620df69c2c6cfe24
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=python /usr/local/bin/python3.12 /usr/local/bin/python3.12
+COPY --from=python /usr/local/lib/libpython3.12.so.1.0 /usr/local/lib/libpython3.12.so.1.0
+COPY --from=python /minimal/lib/python3.12 /usr/local/lib/python3.12
+COPY --from=python /usr/local/lib/python3.12/site-packages/awslambdaric /usr/local/lib/python3.12/site-packages/awslambdaric
+COPY --from=python /usr/local/lib/python3.12/site-packages/simplejson /usr/local/lib/python3.12/site-packages/simplejson
+COPY --from=python /usr/local/lib/python3.12/site-packages/runtime_client.cpython-312-x86_64-linux-gnu.so /usr/local/lib/python3.12/site-packages/
+COPY --from=python /usr/local/lib/python3.12/site-packages/snapshot_restore_py.py /usr/local/lib/python3.12/site-packages/
+COPY controller /app/controller
+COPY python /app/python
+COPY host.cjs host-runtime.json /app/
+ENV PYTHONPATH=/app/python PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+WORKDIR /app
+USER 0:0
+RUN ldconfig && chown 65532:65532 /tmp && chmod 0700 /tmp
+USER 65532:65532
+ENTRYPOINT ["/usr/local/bin/node", "/app/host.cjs"]
+# Default is offline. Deployment must explicitly select the official RIC handler.
+CMD ["--verify-runtime"]

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "14B.adaptive-public-price-review.1",
+  "reviewedDate": "2026-09-17",
+  "purpose": "OFFLINE_RESERVATION_FEASIBILITY_ONLY",
+  "region": "us-east-1",
+  "operatingSystem": "LINUX",
+  "architecture": "X86_64",
+  "discountsOrFreeTierAssumed": false,
+  "rates": [
+    {"id": "fargate-cpu", "usdPerUnit": "0.000011244", "unit": "vCPU-second", "roundedUpMicroUsd": 12, "source": "https://aws.amazon.com/fargate/pricing/"},
+    {"id": "fargate-memory", "usdPerUnit": "0.000001235", "unit": "GiB-second", "roundedUpMicroUsd": 2, "source": "https://aws.amazon.com/fargate/pricing/"},
+    {"id": "public-ipv4", "usdPerUnit": "0.005", "unit": "address-hour", "conversionDivisor": 3600, "roundedUpMicroUsdPerSecond": 2, "source": "https://aws.amazon.com/vpc/pricing/"},
+    {"id": "lambda-duration", "usdPerUnit": "0.0000166667", "unit": "GiB-second", "roundedUpMicroUsd": 17, "source": "https://aws.amazon.com/lambda/pricing/"},
+    {"id": "lambda-request", "usdPerUnit": "0.20", "unit": "million-requests", "conversionDivisor": 1000000, "roundedUpMicroUsdPerRequest": 1, "source": "https://aws.amazon.com/lambda/pricing/"},
+    {"id": "standard-state-transition", "usdPerUnit": "0.000025", "unit": "transition", "roundedUpMicroUsd": 25, "source": "https://aws.amazon.com/step-functions/pricing/"}
+  ],
+  "fullServiceInventoryReviewed": false,
+  "rateSnapshotForLaunch": false,
+  "deploymentAuthorized": false,
+  "fundingAuthorized": false,
+  "launchAuthorized": false
+}

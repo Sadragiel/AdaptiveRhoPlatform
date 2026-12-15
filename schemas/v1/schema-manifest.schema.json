@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://adaptive-rho.invalid/schemas/v1/schema-manifest.schema.json",
+  "title": "Schema release manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "release", "schemas"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "release": { "const": "v1" },
+    "schemas": {
+      "type": "array",
+      "minItems": 7,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z-]+\\.schema\\.json$" }
+    }
+  }
+}
